@@ -90,6 +90,7 @@ public sealed partial class MobileGameUI
         settingsEnemies=DataButton(card.transform,"ENEMIES",new Vector2(250,-215),new Vector2(460,110),Cream,()=>ChangeSetting(UIActionButton.Command.Enemies)).GetComponentInChildren<TMP_Text>();
         DataButton(card.transform,"RESET PROGRESS",new Vector2(-255,-365),new Vector2(470,110),Gold,ConfirmReset);
         DataButton(card.transform,"BACK",new Vector2(255,-365),new Vector2(470,110),Mint,()=>{ShowSettings(false);RefreshRunMenu();});
+        BuildReleaseSettings(card.transform);
         RefreshSettings(); settingsCard.SetActive(false);
     }
     void ChangeAudioVolume(bool music,float value)

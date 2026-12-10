@@ -12,6 +12,7 @@ public static class RunProgress
     public static void Prepare(SaveData d,int id,int hp,int score,int maximum)
     {
         d.currentLevel=id; d.runActive=true;
+        d.rewardedReviveUsed=false;
         d.currentHp=d.levelEntryHp=Math.Max(1,Math.Min(maximum,hp));
         d.runScore=d.levelEntryScore=score; ClearCheckpoint(d);
     }

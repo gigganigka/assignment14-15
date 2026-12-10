@@ -130,6 +130,7 @@ public sealed partial class MobileGameUI : MonoBehaviour
             }
         }
         BuildJuiceDiagnostics(sceneName);
+        foreach (TMP_Text label in staged.GetComponentsInChildren<TMP_Text>(true)) ReleaseLanguage.Bind(label);
         foreach(Canvas old in legacy)
             if(old!=null && !old.transform.IsChildOf(transform) && !transform.IsChildOf(old.transform) && old.renderMode!=RenderMode.WorldSpace)
                 old.gameObject.SetActive(false);
@@ -191,6 +192,7 @@ public sealed partial class MobileGameUI : MonoBehaviour
         RefreshSettings();
         settingsCard.SetActive(visible);
         menuCard.SetActive(!visible);
+        if (releaseDiagnostics != null) releaseDiagnostics.SetActive(!visible);
     }
     public void ChangeSetting(UIActionButton.Command command)
     {
@@ -317,6 +319,7 @@ public sealed partial class MobileGameUI : MonoBehaviour
         ButtonFor(card.transform, "MAIN MENU", new Vector2(0, -275), new Vector2(620, 140), Cream,
                   () => Load(SceneNames.MainMenu));
         modal.SetActive(false);
+        BuildReleaseReward(card.transform);
     }
     public void SetPaused(bool paused)
     {
@@ -357,6 +360,7 @@ public sealed partial class MobileGameUI : MonoBehaviour
     void Update()
     {
         if (!ready) return;
+        RefreshReleaseReward();
         if (health != null && hearts != null)
         {
             for (int i = 0; i < hearts.Length; i++)
@@ -428,6 +432,7 @@ public sealed partial class MobileGameUI : MonoBehaviour
         label.fontSizeMax = size;
         label.textWrappingMode = TextWrappingModes.Normal;
         label.overflowMode = TextOverflowModes.Overflow;
+        ReleaseLanguage.Bind(label);
         return label;
     }
     static Button ButtonFor(Transform parent, string text, Vector2 pos, Vector2 size, Color color, UnityAction action)

@@ -17,7 +17,8 @@
     "com.unity.modules.unitywebrequest": "1.0.0",
     "com.unity.modules.unitywebrequestaudio": "1.0.0",
     "com.unity.shadergraph": "17.6.0",
-    "com.google.ads.mobile": "file:com.google.ads.mobile"
+    "com.google.ads.mobile": "file:com.google.ads.mobile",
+    "com.unity.external-dependency-manager": "file:com.unity.external-dependency-manager"
   },
   "scopedRegistries": [
     {

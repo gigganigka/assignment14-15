@@ -34,7 +34,8 @@ public static class RunFlow
         if(result==RunProgress.Completion.Invalid) return;
         if (result == RunProgress.Completion.NextLevel) Sfx.Play(SoundEvent.LevelClear);
         SaveService.Write();
-        GameScenes.Load(result==RunProgress.Completion.NextLevel?SceneNames.Campaign:SceneNames.Win,false);
+        ReleaseAds.Ensure();
+        ReleaseAds.Instance.BetweenLevels(() => GameScenes.Load(result==RunProgress.Completion.NextLevel?SceneNames.Campaign:SceneNames.Win,false));
     }
     public static void SaveCurrent()
     {

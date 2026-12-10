@@ -8,6 +8,7 @@ public sealed class SaveData
     public int[] unlocked, completed;
     public int currentLevel, currentHp, levelEntryHp;
     public bool runActive, hasCheckpoint;
+    public bool rewardedReviveUsed;
     public float playerX, playerY, playerVelocityY, timeLeft;
     public int[] collectedCoins, collectedHearts, enemyHp;
     public float[] enemyX, enemyY;

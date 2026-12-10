@@ -7,7 +7,7 @@ PlayerSettings:
   productGUID: 699f378533654b46b9485dd7100b6a34
   companyName: DarynTalgatov
   productName: COINBOUND
-  bundleVersion: 0.2.0
+  bundleVersion: 1.0.0
   defaultScreenWidth: 1920
   defaultScreenHeight: 1080
   defaultScreenOrientation: 4
@@ -21,13 +21,13 @@ PlayerSettings:
   runInBackground: 0
   activeInputHandler: 1
   applicationIdentifier:
-    Android: com.student.coinbound
-    Standalone: com.student.coinbound
+    Android: com.daryntalgatov.coinbound
+    Standalone: com.daryntalgatov.coinbound
   overrideDefaultApplicationIdentifier: 1
   AndroidBundleVersionCode: 1
-  AndroidMinSdkVersion: 23
-  AndroidTargetSdkVersion: 0
-  AndroidTargetArchitectures: 3
+  AndroidMinSdkVersion: 24
+  AndroidTargetSdkVersion: 36
+  AndroidTargetArchitectures: 2
   AndroidRenderOutsideSafeArea: 1
   scriptingBackend:
     Android: 1

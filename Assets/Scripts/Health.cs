@@ -78,6 +78,19 @@ public class Health : MonoBehaviour
         if(gameObject.scene.name==SceneNames.Campaign && SaveService.Data.runActive)
             SaveService.Data.currentHp=CurrentHp;
     }
+    public bool ReviveOneLife()
+    {
+        if (!dead || CurrentHp > 0) return false;
+        StopAllCoroutines();
+        dead = false; IsInvincible = false; CurrentHp = 1;
+        PlayerController controller = GetComponent<PlayerController>();
+        if (controller != null) { transform.position = controller.SafePosition; controller.ResetInput(); }
+        Rigidbody2D body = GetComponent<Rigidbody2D>();
+        if (body != null) body.linearVelocity = Vector2.zero;
+        PlayerInput input = GetComponent<PlayerInput>(); if (input != null) input.enabled = true;
+        if (sr != null) sr.enabled = true;
+        RememberHealth(); StartCoroutine(InvincibilityRoutine()); return true;
+    }
     void RestartFallback()
     {
         if(gameObject.scene.name==SceneNames.Campaign) RunFlow.Restart();

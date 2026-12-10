@@ -3,10 +3,12 @@ using UnityEngine;
 using UnityEngine.UI;
 public sealed partial class MobileGameUI
 {
+    GameObject releaseDiagnostics;
     void BuildJuiceDiagnostics(string scene)
     {
         if(Application.isPlaying) JuiceSystem.Ensure();
         Image strip=Box("JuiceDiagnostics",safe,new Color(.04f,.12f,.14f,.88f),false);
+        releaseDiagnostics = strip.gameObject;
         float y=scene==SceneNames.MainMenu || scene==SceneNames.Win?-46:-270;
         Place(strip.rectTransform,new Vector2(.5f,1),new Vector2(0,y),new Vector2(640,70));
         TMP_Text fps=Label("Measured FPS",strip.transform,"MEASURING FPS...",28,new Vector2(-105,0),new Vector2(400,60));

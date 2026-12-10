@@ -18,6 +18,7 @@ public class PlayerController : MonoBehaviour
     bool keyboardDirectionHeld;
     bool touchActive;
     bool isGrounded, wasGrounded;
+    public Vector3 SafePosition { get; private set; }
     float airTime, lowestAirVelocity;
     bool CanAct => isActiveAndEnabled && Time.timeScale > 0f &&
                    (health == null || health.CurrentHp > 0);
@@ -44,11 +45,13 @@ public class PlayerController : MonoBehaviour
         sr = GetComponent<SpriteRenderer>();
         anim = GetComponent<Animator>();
         health = GetComponent<Health>();
+        SafePosition = transform.position;
     }
     void Update()
     {
         PollPhysicalInput();
         CheckGround();
+        if (isGrounded) SafePosition = transform.position;
         TrackLanding();
         float move = CanAct ? Move : 0f;
         if (sr != null && Mathf.Abs(move) > 0.1f) sr.flipX = move < 0f;

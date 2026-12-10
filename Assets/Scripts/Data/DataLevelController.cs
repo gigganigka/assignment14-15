@@ -123,6 +123,7 @@ public sealed class DataLevelController : MonoBehaviour
         }
         if(Level.hasBoss) d.enemyHp[d.enemyHp.Length-1]=boss!=null?boss.CurrentHp:0;
     }
+    public void EnsureReviveTime() { TimeLeft = Mathf.Max(TimeLeft, 30f); }
     public void Collect(int index,bool heart,Health hp)
     {
         SaveData d=SaveService.Data;
