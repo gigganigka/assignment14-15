@@ -1,0 +1,43 @@
+using UnityEngine;
+using UnityEngine.SceneManagement;
+
+// Экран смерти. Висит на объекте "DeathScreen" (Canvas) в каждом уровне.
+// Пока герой жив, панель скрыта. Health.Die() вызывает Show().
+// Кнопки: RESTART - заново этот же уровень, MAIN MENU - в главное меню.
+public class DeathScreen : MonoBehaviour
+{
+    public static DeathScreen Instance;   // чтобы Health мог найти экран смерти
+
+    public GameObject panel;              // тёмная панель с "YOU DIED" и кнопками
+    public GameObject mobileControls;     // джойстик и кнопки - прячем, когда умерли
+
+    void Awake()
+    {
+        Instance = this;
+        JuiceClock.ResetScene();              // на всякий случай: новая сцена всегда идёт с обычной скоростью
+        if (panel != null) panel.SetActive(false);
+    }
+
+    public void Show()
+    {
+        if (panel != null) panel.SetActive(true);
+        if (mobileControls != null) mobileControls.SetActive(false);
+        SoundPass.Ensure(); SoundPass.Instance.SetPaused(true);
+        JuiceClock.Pause(true);              // пауза: враги и шары замирают
+    }
+
+    // Кнопка RESTART
+    public void Restart()
+    {
+        JuiceClock.ResetScene();              // ВАЖНО вернуть, иначе следующая сцена будет на паузе
+        if(SceneManager.GetActiveScene().name==SceneNames.Campaign) RunFlow.Restart();
+        else GameScenes.Load(SceneManager.GetActiveScene().name);
+    }
+
+    // Кнопка MAIN MENU
+    public void ToMainMenu()
+    {
+        JuiceClock.ResetScene();
+        GameScenes.Load(SceneNames.MainMenu);
+    }
+}

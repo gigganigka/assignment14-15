@@ -1,0 +1,19 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 9f64ce0502025440bc45e384a2bdb8e1, type: 3}
+  m_Name: Theme
+  m_EditorClassIdentifier: Assembly-CSharp::SceneryTheme
+  spriteUnlit: {fileID: 2100000, guid: 9dfc825aed78fcd4ba02077103263b40, type: 2}
+  cloudSky: {fileID: 21300000, guid: 64270886e06455a99b3d67016455704c, type: 3}
+  grass: {fileID: 21300000, guid: 2042c6d5ebeb51c9a04551a7e7ee0001, type: 3}
+  dirt: {fileID: 21300000, guid: 624c3aa573f555b0bf9e827831b7e200, type: 3}
+  platform: {fileID: 21300000, guid: 45b38771e5375ad694f12bd8fba35655, type: 3}
