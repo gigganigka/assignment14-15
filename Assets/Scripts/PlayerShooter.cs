@@ -9,8 +9,17 @@ public class PlayerShooter : MonoBehaviour
     float nextFireTime;
     SpriteRenderer sr;
     Health health;
+    ProjectilePool pool;
 
     void Awake() { sr = GetComponent<SpriteRenderer>(); health = GetComponent<Health>(); }
+    void Start()
+    {
+        if (bulletPrefab == null) return;
+        Projectile source = bulletPrefab.GetComponent<Projectile>();
+        if (source == null) return;
+        pool = new GameObject("Player bullet pool").AddComponent<ProjectilePool>();
+        pool.Initialize(source);
+    }
     void Update()
     {
         Keyboard keyboard=Keyboard.current;
@@ -28,7 +37,10 @@ public class PlayerShooter : MonoBehaviour
         bool left = sr != null && sr.flipX;
         Vector3 offset = firePoint.position - transform.position;
         if (left) offset.x = -offset.x;
-        GameObject bullet = Instantiate(bulletPrefab, transform.position + offset, Quaternion.identity);
+        Vector2 direction = left ? Vector2.left : Vector2.right;
+        GameObject bullet = pool != null && ProjectilePool.EnabledForComparison
+            ? pool.Spawn(transform.position + offset, direction).gameObject
+            : Instantiate(bulletPrefab, transform.position + offset, Quaternion.identity);
         SpriteRenderer bulletVisual=bullet.GetComponent<SpriteRenderer>();
         if(bulletVisual!=null && sr!=null) bulletVisual.sharedMaterial=sr.sharedMaterial;
         Projectile projectile = bullet.GetComponent<Projectile>();

@@ -8,6 +8,11 @@ public abstract class Projectile : MonoBehaviour
     public float speed;
     public float lifeTime;
     protected Vector2 direction = Vector2.right;
+    ProjectilePool pool;
+    float remaining;
+    bool released;
+    public void AttachPool(ProjectilePool owner) { pool = owner; }
+    protected virtual void OnEnable() { remaining = lifeTime; released = false; }
 
     protected virtual void Awake()
     {
@@ -29,12 +34,20 @@ public abstract class Projectile : MonoBehaviour
 
     protected virtual void Start()
     {
-        Destroy(gameObject, lifeTime); // самоуничтожение, чтобы не копились
+        // Lifetime is reset in OnEnable for every reuse, including the first shot.
     }
 
     protected virtual void Update()
     {
+        remaining -= Time.deltaTime;
+        if (remaining <= 0f) { Despawn(); return; }
         transform.Translate(direction * speed * Time.deltaTime, Space.World);
+    }
+    protected void Despawn()
+    {
+        if (released) return;
+        released = true;
+        if (pool != null) pool.Release(this); else Destroy(gameObject);
     }
 
     void OnTriggerEnter2D(Collider2D other)

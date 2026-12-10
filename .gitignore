@@ -142,4 +142,10 @@ __pycache__/
 *.pyc
 .DS_Store
 Thumbs.db
+*.keystore
+*.jks
+*.keystore.meta
+*.jks.meta
+signing.local.json
+*.secrets
 

@@ -10,6 +10,6 @@ public class PlayerBullet : Projectile
         if (other.CompareTag("Player")) return;               // свою же пулю не ловим
         IDamageable target = other.GetComponent<IDamageable>();
         if (target != null) target.TakeHit(damage);
-        Destroy(gameObject);                                  // пропадает при любом попадании
+        Despawn();
     }
 }
