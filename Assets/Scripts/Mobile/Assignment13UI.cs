@@ -13,7 +13,7 @@ public sealed partial class MobileGameUI
         Place(strip.rectTransform,new Vector2(.5f,1),new Vector2(0,y),new Vector2(640,70));
         TMP_Text fps=Label("Measured FPS",strip.transform,"MEASURING FPS...",28,new Vector2(-105,0),new Vector2(400,60));
         Button toggle=DataButton(strip.transform,JuiceSystem.EffectsOn?"FX: ON":"FX: OFF",new Vector2(215,0),new Vector2(200,60),Mint,()=>JuiceSystem.SetEffects(!JuiceSystem.EffectsOn));
-        TMP_Text toggleText=toggle.GetComponentInChildren<TMP_Text>();toggleText.fontSize=28;
+        TMP_Text toggleText=toggle.GetComponentInChildren<TMP_Text>(true);toggleText.fontSize=28;
         JuiceFpsCounter counter=strip.gameObject.AddComponent<JuiceFpsCounter>();counter.label=fps;counter.toggleLabel=toggleText;
     }
     Transform WorldBackgroundCanvas()

@@ -320,9 +320,11 @@ public sealed partial class MobileGameUI : MonoBehaviour
                   () => Load(SceneNames.MainMenu));
         modal.SetActive(false);
         BuildReleaseReward(card.transform);
+        BuildReleaseProfiler(card.transform);
     }
     public void SetPaused(bool paused)
     {
+        if (!paused && ReleaseAds.Instance != null && ReleaseAds.Instance.Fullscreen) return;
         if (IsDead || modal == null) return;
         if(paused) RunFlow.SaveCurrent();
         IsPaused = paused;

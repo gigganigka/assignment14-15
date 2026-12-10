@@ -1,0 +1,1 @@
+Real screenshots supplied by the author for earlier Coinbound assignments. Framed to 1920x1080 without changing game content. They are NOT captures of the new release sprint or proof of native ads, languages or phone performance. Replace them with final RC screenshots before submission.

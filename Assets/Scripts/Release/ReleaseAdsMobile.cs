@@ -41,7 +41,7 @@ public sealed partial class ReleaseAds
         if (!Ready || rewarded != null) return;
         RewardedAd.Load(RewardedId, new AdRequest(), (ad, error) => Post(() =>
         {
-            if (error != null || ad == null) { Status = "AD UNAVAILABLE"; Invoke(nameof(LoadRewarded), 20f); return; }
+            if (error != null || ad == null) { Status = "AD UNAVAILABLE"; StartCoroutine(RetryRewarded()); return; }
             rewarded = ad; Status = "ADMOB TEST ADS";
         }));
     }
@@ -50,9 +50,11 @@ public sealed partial class ReleaseAds
         if (!Ready || interstitial != null) return;
         InterstitialAd.Load(InterstitialId, new AdRequest(), (ad, error) => Post(() =>
         {
-            if (error != null || ad == null) { Invoke(nameof(LoadInterstitial), 20f); return; }
+            if (error != null || ad == null) { StartCoroutine(RetryInterstitial()); return; }
             interstitial = ad;
         }));
     }
+    System.Collections.IEnumerator RetryRewarded() { yield return new WaitForSecondsRealtime(20f); LoadRewarded(); }
+    System.Collections.IEnumerator RetryInterstitial() { yield return new WaitForSecondsRealtime(20f); LoadInterstitial(); }
 }
 #endif

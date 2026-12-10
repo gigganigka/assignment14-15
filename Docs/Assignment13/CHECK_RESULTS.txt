@@ -1,0 +1,18 @@
+COINBOUND ASSIGNMENT 13 — VERIFICATION SUMMARY
+Date: 2026-12-03
+
+STUDENT MANUAL PLAYTEST: PASSED
+Statement from the project author:
+"I personally checked the game after the fixes. Everything works."
+
+AUTOMATED SOURCE / ASSET CHECKS: PASSED
+- verify_project.py: 65 checks, including syntax parsing for 88 C# files under Editor, Windows, Web and iOS symbols.
+- verify_assignment11.py: 745 unique asset GUIDs; catalog references, three level layouts, jump reachability estimates and JSON/save wiring passed.
+- verify_assignment12.py: 181 sound asset, signal and source checks passed.
+- verify_assignment13.py: 139 graph, data and source-integration checks passed.
+- verify_startup_fix.py: startup routes, transactional UI construction and saved-volume preservation passed.
+- verify_scenery.py: original art/import settings, standard URP material references, 224 viewport cases, collider wiring and original boss proportions/art/attack preservation passed.
+- test_audio_unlock.cjs: actual helper passed mocked-environment gesture, interruption and error cases.
+- test_web_startup.cjs: actual Web template passed loading, sound-start gesture, Unity message and error-recovery cases.
+
+The automated checks describe source/assets and mocked JavaScript behavior. Successful manual gameplay testing was confirmed separately by the student above.

@@ -5,6 +5,15 @@ using UnityEngine.UI;
 public sealed partial class MobileGameUI
 {
     Button reviveButton;
+    TMP_Text reviveLabel;
+    void BuildReleaseProfiler(Transform card)
+    {
+#if UNITY_EDITOR || DEVELOPMENT_BUILD
+        Button toggle = DataButton(card, "POOL: ON", new Vector2(0,-405), new Vector2(620,80), Cream,
+            () => ProjectilePool.EnabledForComparison = !ProjectilePool.EnabledForComparison);
+        toggle.gameObject.AddComponent<ReleasePoolLabel>();
+#endif
+    }
     void BuildReleaseSettings(Transform card)
     {
         foreach (Transform child in card)
@@ -27,8 +36,8 @@ public sealed partial class MobileGameUI
         DataButton(card, "Қазақша", new Vector2(-350,-385), new Vector2(300,75), Cream, () => ReleaseLanguage.Select("kk"));
         DataButton(card, "Русский", new Vector2(0,-385), new Vector2(300,75), Cream, () => ReleaseLanguage.Select("ru"));
         DataButton(card, "English", new Vector2(350,-385), new Vector2(300,75), Cream, () => ReleaseLanguage.Select("en"));
-        DataButton(card, "PRIVACY POLICY", new Vector2(-275,-470), new Vector2(510,70), Cream, ReleasePrivacy.Open);
-        Button privacy = DataButton(card, "PRIVACY OPTIONS", new Vector2(275,-470), new Vector2(510,70), Cream,
+        DataButton(card, "PRIVACY POLICY", new Vector2(-275,-455), new Vector2(510,70), Cream, ReleasePrivacy.Open);
+        Button privacy = DataButton(card, "PRIVACY OPTIONS", new Vector2(275,-455), new Vector2(510,70), Cream,
             () => { ReleaseAds.Ensure(); ReleaseAds.Instance.PrivacyOptions(); });
         privacy.gameObject.AddComponent<ReleasePrivacyButton>();
     }
@@ -39,6 +48,7 @@ public sealed partial class MobileGameUI
             if (!IsDead || health == null || SaveService.Data.rewardedReviveUsed) return;
             ReleaseAds.Ensure(); ReleaseAds.Instance.ShowReward(ReviveAfterReward);
         });
+        reviveLabel = reviveButton.GetComponentInChildren<TMP_Text>(true);
         reviveButton.gameObject.SetActive(false);
     }
     void RefreshReleaseReward()
@@ -47,6 +57,7 @@ public sealed partial class MobileGameUI
         ReleaseAds.Ensure();
         reviveButton.gameObject.SetActive(IsDead && !SaveService.Data.rewardedReviveUsed);
         reviveButton.interactable = IsDead && ReleaseAds.Instance.RewardReady;
+        if (reviveLabel != null) reviveLabel.text = ReleaseAds.Instance.RewardReady ? "+1 LIFE (AD)" : "AD NOT READY";
     }
     void ReviveAfterReward()
     {
@@ -57,8 +68,4 @@ public sealed partial class MobileGameUI
         if (DataLevelController.Instance != null) DataLevelController.Instance.EnsureReviveTime();
         RunFlow.SaveCurrent();
     }
-}
-public sealed class ReleasePrivacyButton : MonoBehaviour
-{
-    void Update() { if (ReleaseAds.Instance != null) GetComponent<Button>().interactable = ReleaseAds.Instance.PrivacyOptionsRequired; }
 }

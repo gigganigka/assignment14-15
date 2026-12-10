@@ -148,4 +148,9 @@ Thumbs.db
 *.jks.meta
 signing.local.json
 *.secrets
+/Validation/bin/
+/Validation/obj/
+/History/
 
+
+!/Validation/Validation.csproj

@@ -1,0 +1,71 @@
+Historical assignment 13 log follows. For release sprint 14–15 see AI_LOG.md and Docs/Release/VALIDATION.json.
+
+## Current verification — 2026-12-03
+
+Student statement: “I personally checked the game after the fixes. Everything works.” Manual playtesting was completed by the project author. Codex assisted with implementation and automated source/asset checks; the successful gameplay result is the student's own confirmation. Earlier preparation entries below describe development stages before that confirmation.
+
+AI USAGE INFORMATION
+Date: October 28, 2026
+
+User-provided information regarding previous work:
+The student indicated that the initial version of the game is a continuation of a project developed for a midterm assessment.
+
+Assistance provided by ChatGPT during this dialogue:
+- Review of the assignment brief and lecture materials; clarification of requirements in Russian.
+- Analysis of the `Assets.zip` archive provided by the student and preparation of an updated version, `Assets(1).zip`.
+- Identification of potential input-related issues (virtual gamepad/interface) via static code analysis.
+- At the student’s specific request, assistance with analyzing the project’s source code, including: `PlayerController`, `PlayerShooter`, `SafeAreaPanel`, `TouchStick`, `TouchActionButton`, `MobileGameUI`, and `MobileProjectSetup`. This involved modifying the logic for handling character death (Health) and adjusting texture rectangles for the boss; fixing composite keyboard input components; and configuring project settings, packages, and UI assets.
+- Preparation of documentation, including a Game Design Document (GDD) in PDF format, a `README` file, setup instructions, a Git workflow description, a testing checklist, a verification report, and a script for a video voiceover (in English).
+
+October 29, 2026: Added instructions for exporting the project for iOS (via Xcode) and building it for web platforms (with specific considerations for the Safari browser). October 29, 2026: Refinement of the user interface (UI) and startup process: consultation on fixing event routing for serialized UI buttons,
+centralizing scene loading, separating settings from the main menu, optimizing HUD geometry,
+adding a skin for the asset explorer, and configuring an unlit rendering mode,
+adding a build command for Windows,
+as well as updating Unity, the Input System, and URP to version 6000.6.2f1.
+
+October 30, 2026: Added a shim layer for automatic Unity Remote support (functional only within the editor), utilizing the Input System parser and the GenericRemoteModule API.
+
+November 2, 2026: Audio integration: incorporating previously loaded audio files (jump, coin, taking damage, music)
+using the Resources system, and implementing a persistent music object (singleton) along with scene initialization.
+The audio files (WAV) and project structure have been verified for correctness; however, functional testing of audio playback within Unity has not been performed. 
+November 5, 2026: Utilized the GitHub connector to import assets and project settings provided by students, established submission requirements, created commits, and submitted a pull request (PR) containing the new functionality.
+
+2026-11-12 Assignment 10: Codex implemented separate enemy state machines, perception,
+waypoint motion, telegraphed attacks, enemy shots, tuning assets, encounter scene,
+script map and empty playtest templates. Assignment 10 explicitly permits agents.
+Unity compilation, device tests, two-person playtests and tuning outcomes are not claimed.
+
+2026-11-12 follow-up: Codex integrated the three enemy types into original level1/level2,
+shared spawning and sprite animation, corrected chase retention/facing/last-known position,
+and checked authored placements and source syntax offline. Prepared as a separate task
+repository package at the user's request. Unity/device execution remains unverified.
+
+2026-11-12 jump fix: Codex changed the player's serialized jump velocity from 9 to 12.5
+in all gameplay scenes and matched the script default. Added OneWayPlatform only to
+floating platforms and prevented rising overlaps from counting as grounded.
+Ran offline syntax/resource/placement checks and a free-flight numerical estimate;
+Unity gameplay and actual iPhone tests were not performed. Prepared in a separate
+local repository at the user's request; no existing GitHub repository was modified.
+
+2026-11-19 Assignment 11: at the user's explicit selection of the full assignment,
+Codex implemented player/item/enemy/boss/default ScriptableObject data, three LevelData
+assets and a shared campaign builder, JSON save validation/guarded replacement,
+checkpoint and HP carry, save lifecycle hooks, level select, settings persistence
+and reset confirmation. Added source/reference/geometry and Web sync-queue checks,
+Unity editor self-checks and hand-in guides. The automated preparation checks were completed here; the student's later manual gameplay confirmation is recorded above.
+
+2026-11-19 keyboard follow-up: user reported keyboard movement did not work.
+Codex added direct Input System keyboard/gamepad polling while retaining touch
+controls, removed duplicate physical-action callbacks, normalized a legacy vector
+composite and added a Unity editor input diagnostic. Offline source/data checks
+passed; actual Unity keyboard input was not executed here.
+
+
+## Scenery and startup follow-up — 2026-12-03
+
+User confirmed the game starts and asked for a visible floor/background. Found Mobile/Ground was a cyan placeholder and data-level cleanup removed the original scenery. Reused the existing grass/soil/stone pixel tiles in Resources/Scenery with explicit unlit material references and added bounded camera-relative gradient/cloud/hill meshes under the campaign root. Collider dimensions, jumps, save fields and HP carry-over were preserved. Retained transactional UI startup, default menu routing and a second Web audio-unlock gesture. Unity Remote audio remains on the computer. Offline syntax, asset, viewport and JavaScript checks were completed during preparation. The student subsequently confirmed that the game works.
+
+
+## Scenery Fix 2 — 2026-12-03
+
+User reported the background/floor still appeared blank and requested the old boss presentation. Replaced the custom mesh/shader scenery with ordinary SpriteRenderers and a ScriptableObject directly referencing the shipped URP Sprite-Unlit material. Corrected the original Mobile/Ground placeholder itself while retaining its GUID/sub-sprite identity; reused existing cloud, grass, soil and stone art. Added idempotent background initialization for campaign and all original gameplay/boss scenes, plus imported-asset and live-camera checks in the Editor. Restored the campaign boss's original 24:23 aspect and ground-aligned height; source boss scene/art/attacks/stats stay unchanged. The archive uses a distinct SceneryFix2 root folder. After these fixes, the student confirmed successful personal gameplay testing.

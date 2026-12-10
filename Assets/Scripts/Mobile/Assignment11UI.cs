@@ -44,7 +44,7 @@ public sealed partial class MobileGameUI
         if(continueButton!=null)
         {
             continueButton.interactable=d.runActive;
-            continueButton.GetComponentInChildren<TMP_Text>().text=d.runActive?(d.currentHp>0?"CONTINUE  L"+d.currentLevel+"   HP "+d.currentHp:"RETRY LEVEL "+d.currentLevel):"NO SAVED RUN";
+            continueButton.GetComponentInChildren<TMP_Text>(true).text=d.runActive?(d.currentHp>0?"CONTINUE  L"+d.currentLevel+"   HP "+d.currentHp:"RETRY LEVEL "+d.currentLevel):"NO SAVED RUN";
         }
         if(menuProgress!=null) menuProgress.text="BEST "+d.bestScore+"    OPEN LEVELS "+d.unlocked.Length+" / "+GameCatalog.Current.levels.Length;
     }
@@ -86,8 +86,8 @@ public sealed partial class MobileGameUI
         soundLabel=Label("Sound",card.transform,"",36,new Vector2(-320,-90),new Vector2(410,80));
         soundSlider=MakeSlider(card.transform,new Vector2(210,-90),0f,1f,false,SaveService.Data.soundVolume);
         soundSlider.onValueChanged.AddListener(value => ChangeAudioVolume(false,value));
-        settingsHazards=DataButton(card.transform,"HAZARDS",new Vector2(-250,-215),new Vector2(460,110),Cream,()=>ChangeSetting(UIActionButton.Command.Hazards)).GetComponentInChildren<TMP_Text>();
-        settingsEnemies=DataButton(card.transform,"ENEMIES",new Vector2(250,-215),new Vector2(460,110),Cream,()=>ChangeSetting(UIActionButton.Command.Enemies)).GetComponentInChildren<TMP_Text>();
+        settingsHazards=DataButton(card.transform,"HAZARDS",new Vector2(-250,-215),new Vector2(460,110),Cream,()=>ChangeSetting(UIActionButton.Command.Hazards)).GetComponentInChildren<TMP_Text>(true);
+        settingsEnemies=DataButton(card.transform,"ENEMIES",new Vector2(250,-215),new Vector2(460,110),Cream,()=>ChangeSetting(UIActionButton.Command.Enemies)).GetComponentInChildren<TMP_Text>(true);
         DataButton(card.transform,"RESET PROGRESS",new Vector2(-255,-365),new Vector2(470,110),Gold,ConfirmReset);
         DataButton(card.transform,"BACK",new Vector2(255,-365),new Vector2(470,110),Mint,()=>{ShowSettings(false);RefreshRunMenu();});
         BuildReleaseSettings(card.transform);

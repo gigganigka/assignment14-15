@@ -1,0 +1,1076 @@
+<!doctype html>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Monetize and Ship</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@600;700&family=Barlow:ital,wght@0,400;0,600;1,400&display=swap">
+<style>
+/* weeks 14–15: one team, one release. Ads with rules → signed .aab → pools → store page → kk/ru/en → analytics → QA → agent */
+:root{
+  --bg:#FFFDF8; --card:#F6F3EC; --edge:#E5DFD2; --ink:#2B2B2B; --muted:#6B675F;
+  --accent:#FF6100; --deep:#C9480C; --hl:#FFF3EA; --hl-edge:#FF8A4C; --ok:#2E8B4A; --bad:#C8352B; --warn:#B7791F;
+  --panel:#26241F; --panel-ink:#E8E3D9; --panel-mute:#9A948A;
+  --display:"Barlow Condensed","Arial Narrow",Arial,sans-serif; --body:"Barlow",Arial,sans-serif; --mono:Consolas,"Courier New",monospace;
+}
+@media (prefers-color-scheme: dark){ :root:not([data-theme="light"]){
+  --bg:#1B1A18; --card:#25231F; --edge:#3A372F; --ink:#EEE9DF; --muted:#A49D90; --accent:#FF7A2E; --deep:#FF9A5C;
+  --hl:#33251B; --hl-edge:#B85A22; --ok:#5DBB78; --bad:#F06A5E; --warn:#E0B04F; --panel:#121110; color-scheme:dark } }
+:root[data-theme="dark"]{
+  --bg:#1B1A18; --card:#25231F; --edge:#3A372F; --ink:#EEE9DF; --muted:#A49D90; --accent:#FF7A2E; --deep:#FF9A5C;
+  --hl:#33251B; --hl-edge:#B85A22; --ok:#5DBB78; --bad:#F06A5E; --warn:#E0B04F; --panel:#121110; color-scheme:dark }
+
+body{background:var(--bg);color:var(--ink);font-family:var(--body);font-size:16.5px;line-height:1.55;
+  padding-block:0 56px;padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px))}
+.wrap{max-width:980px;margin:0 auto}
+p{margin:.45em 0}
+.k{color:var(--deep);font-weight:600}
+code,kbd{font-family:var(--mono);font-size:.9em;background:var(--card);border:1px solid var(--edge);border-radius:4px;padding:0 5px}
+h2{font-family:var(--display);font-weight:700;font-size:30px;letter-spacing:.02em;margin:48px 0 8px;line-height:1.1;text-wrap:balance}
+h2 .n{color:var(--accent)}
+h3{font-family:var(--display);font-weight:700;font-size:22px;margin:0;letter-spacing:.02em}
+.part{font:700 15px var(--display);letter-spacing:.16em;text-transform:uppercase;color:var(--panel-ink);background:var(--panel);border-radius:8px;padding:8px 14px;margin:52px 0 0;display:flex;justify-content:space-between;gap:10px;flex-wrap:wrap}
+.part span{color:var(--accent)}
+.lead{font-size:17.5px;max-width:68ch}
+.muted{color:var(--muted)}
+a{color:var(--deep)}
+a:focus-visible,button:focus-visible{outline:3px solid var(--accent);outline-offset:2px}
+
+header.hero{margin-top:22px;display:grid;grid-template-columns:minmax(0,.85fr) minmax(0,1.2fr);gap:26px;align-items:center}
+@media (max-width:820px){ header.hero{grid-template-columns:minmax(0,1fr)} }
+.eyebrow{font:600 14px var(--display);letter-spacing:.14em;text-transform:uppercase;color:var(--accent)}
+h1{font-family:var(--display);font-weight:700;font-size:clamp(44px,7.6vw,80px);line-height:.92;margin:.08em 0 .12em}
+h1 .dot{color:var(--accent)}
+.chips{display:flex;flex-wrap:wrap;gap:8px;margin-top:14px}
+.chip{font-size:13.5px;border:1px solid var(--edge);background:var(--card);border-radius:999px;padding:3px 11px}
+.chip b{color:var(--deep)}
+
+/* lab panel (from the reference) */
+.lab{background:var(--panel);border-radius:16px;padding:16px;color:var(--panel-ink)}
+.ctlrow{display:grid;grid-template-columns:auto minmax(0,1fr);gap:8px 12px;align-items:center;margin-top:14px;font-size:14px}
+@media (max-width:640px){ .ctlrow{grid-template-columns:minmax(0,1fr)} }
+.ctlrow .lb{color:var(--panel-mute);font-family:var(--display);letter-spacing:.08em;text-transform:uppercase;font-size:13px}
+.segs{display:flex;flex-wrap:wrap;gap:6px}
+.seg{font:600 13.5px var(--body);background:#3A3731;color:var(--panel-ink);border:1.5px solid #4C483F;border-radius:6px;padding:4px 10px;cursor:pointer}
+.seg.on{background:var(--accent);border-color:var(--accent);color:#fff}
+.readout{font-family:var(--mono);font-size:13px;color:var(--panel-mute);margin-top:12px}
+.verdict{margin-top:8px;display:grid;gap:4px;font-size:14.5px}
+.verdict .g{color:#8BE59D}.verdict .b{color:#FF8A80}.verdict .w{color:#F5C842}
+
+.grid2{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px;margin:14px 0}
+.grid3{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px;margin:14px 0}
+@media (max-width:760px){ .grid2,.grid3{grid-template-columns:minmax(0,1fr)} }
+.card{background:var(--card);border:1px solid var(--edge);border-radius:12px;padding:14px 16px;min-width:0}
+.card .tag{font:700 13px var(--display);letter-spacing:.1em;text-transform:uppercase;color:var(--accent)}
+.callout{background:var(--hl);border:1.5px solid var(--hl-edge);border-radius:10px;padding:12px 16px;margin:14px 0}
+pre.code{font-family:var(--mono);font-size:13.5px;line-height:1.5;background:var(--panel);color:var(--panel-ink);border-radius:10px;padding:12px 16px;overflow-x:auto;margin:10px 0}
+pre.code .c{color:#8F9A84}
+pre.code b{color:#FFB380;font-weight:400}
+.tablebox{overflow-x:auto;border:1px solid var(--edge);border-radius:10px;margin:12px 0}
+table{border-collapse:collapse;width:100%;font-size:15px}
+th,td{border-bottom:1px solid var(--edge);padding:9px 12px;text-align:left;vertical-align:top}
+th{font:700 14px var(--display);letter-spacing:.06em;text-transform:uppercase;background:var(--card);white-space:nowrap}
+tr:last-child td{border-bottom:none}
+.y{color:var(--ok);font-weight:700}.x{color:var(--bad);font-weight:700}
+.svgbox{background:var(--card);border:1px solid var(--edge);border-radius:12px;padding:10px;overflow-x:auto}
+.svgbox svg{display:block;width:100%;height:auto;min-width:300px}
+.svgbox text{font-family:var(--body)}
+.loopsel{display:flex;flex-wrap:wrap;gap:6px;margin:8px 0}
+.loopsel .seg{background:var(--card);color:var(--ink);border-color:var(--edge)}
+.loopsel .seg.on{background:var(--accent);color:#fff;border-color:var(--accent)}
+.doc{background:#FFFFFF;color:#222;border:1px solid #CFC8BA;border-radius:6px;box-shadow:0 6px 18px rgba(0,0,0,.12);padding:18px 22px;font-size:14.5px;line-height:1.45}
+.doc h4{font:700 22px var(--display);margin:0 0 4px;color:#111}
+.doc .row{display:grid;grid-template-columns:140px minmax(0,1fr);gap:10px;padding:6px 0;border-bottom:1px solid #ECE7DC}
+@media (max-width:560px){ .doc .row{grid-template-columns:minmax(0,1fr);gap:2px} }
+.doc .row b{font:700 13px var(--display);letter-spacing:.08em;text-transform:uppercase;color:#C9480C}
+.doc .row span{color:#333}
+.doc .row span i{color:#8A8478}
+ul.rules{list-style:none;padding:0;margin:10px 0;display:grid;gap:8px}
+ul.rules li{background:var(--card);border:1px solid var(--edge);border-radius:10px;padding:9px 14px 9px 38px;position:relative;min-width:0}
+ul.rules li::before{content:"▸";position:absolute;left:14px;top:8px;color:var(--accent);font:700 18px var(--display)}
+footer{margin-top:44px;border-top:1px solid var(--edge);padding-top:14px;font-size:13.5px;color:var(--muted)}
+@media (prefers-reduced-motion: reduce){ *{transition:none!important;animation:none!important} }
+
+/* new for this lecture, built from the same tokens */
+h3.sub{margin:24px 0 4px}
+p code,li code{overflow-wrap:anywhere}
+input:focus-visible{outline:3px solid var(--accent);outline-offset:2px}
+.lab .ttl{font:700 14px var(--display);letter-spacing:.12em;text-transform:uppercase;color:var(--panel-mute);margin-bottom:6px}
+.tl{overflow-x:auto}
+.tl svg{display:block;width:100%;height:auto;min-width:500px}
+.tl text{font-family:var(--body)}
+.legend{display:flex;flex-wrap:wrap;gap:4px 14px;font-size:13px;color:var(--panel-mute);margin-top:6px}
+.legend i{display:inline-block;width:12px;height:12px;border-radius:3px;margin-right:5px;vertical-align:-1px}
+.stats{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px;margin-top:12px}
+@media (max-width:560px){ .stats{grid-template-columns:repeat(2,minmax(0,1fr))} }
+.stat{background:#3A3731;border-radius:8px;padding:6px 10px;min-width:0}
+.stat b{display:block;font:700 24px var(--display);line-height:1.15}
+.stat span{font-size:12.5px;color:var(--panel-mute)}
+.mhead{display:flex;justify-content:space-between;gap:10px;margin-top:12px;font-size:14px}
+.mhead span:first-child{color:var(--panel-mute);font-family:var(--display);letter-spacing:.08em;text-transform:uppercase;font-size:13px}
+.meter{height:12px;background:#3A3731;border-radius:999px;overflow:hidden;margin-top:5px}
+.meter i{display:block;height:100%;width:0;border-radius:999px;transition:width .3s}
+
+.team{display:grid;grid-template-columns:repeat(auto-fit,minmax(170px,1fr));gap:10px;margin:12px 0}
+.mem{background:var(--card);border:1px solid var(--edge);border-radius:12px;padding:10px 14px;min-width:0}
+.mem h4{margin:0 0 2px;font:700 18px var(--display);letter-spacing:.04em}
+.mem p{margin:6px 0 0;font-size:14.5px}
+.ptag{display:inline-block;font:700 14px var(--display);color:var(--bg);border-radius:6px;padding:0 8px;margin:2px 4px 2px 0}
+.pA{background:var(--accent)}.pB{background:var(--ok)}.pC{background:var(--warn)}.pD{background:var(--deep)}.pE{background:var(--muted)}
+
+.cvbox{border-radius:10px;overflow:hidden;background:#1B1A17}
+.cvbox canvas{display:block;width:100%;height:300px}
+@media (max-width:640px){ .cvbox canvas{height:250px} }
+
+.storewrap{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:16px;align-items:start;margin:14px 0}
+@media (max-width:820px){ .storewrap{grid-template-columns:minmax(0,1fr)} }
+.fld{display:grid;gap:4px;margin-bottom:10px;min-width:0}
+.fld label{font:600 13px var(--display);letter-spacing:.08em;text-transform:uppercase;color:var(--panel-mute)}
+.fld input{font:15px var(--body);width:100%;box-sizing:border-box;padding:7px 10px;border-radius:8px;border:1.5px solid #4C483F;background:#3A3731;color:var(--panel-ink)}
+.cnt{font-family:var(--mono);font-size:12.5px;color:#8BE59D}
+.cnt.over{color:#FF8A80}
+.store{background:#FFFFFF;color:#1F1F1F;border:8px solid #0B0B0B;border-radius:22px;padding:14px 14px 16px;max-width:360px;margin:8px auto 0;font-size:14px;line-height:1.4}
+.st-top{display:flex;gap:12px;align-items:center}
+.st-top svg{width:64px;height:64px;flex:none;border-radius:14px}
+.st-meta{min-width:0}
+.st-meta b{display:block;font-size:18px;line-height:1.2;overflow-wrap:anywhere}
+.st-meta span{display:block;font-size:12.5px;color:#5F6368}
+.st-row{display:flex;gap:18px;margin:10px 0;font-size:12px;color:#5F6368}
+.st-row b{display:block;font-size:14px;color:#1F1F1F}
+.st-btn{background:#2E8B4A;color:#fff;text-align:center;border-radius:10px;padding:7px;font-weight:600}
+.st-img svg{display:block;width:100%;height:auto;border-radius:8px}
+.st-shots{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:6px}
+.st-about b{display:block;margin-top:8px}
+.st-about p{margin:2px 0 0;color:#3C4043;overflow-wrap:anywhere}
+.st-pp{margin-top:8px;font-size:12.5px;color:#2F6FDE;overflow-wrap:anywhere}
+.ann{display:inline-block;font:700 11.5px var(--display);letter-spacing:.06em;background:#FF6100;color:#fff;border-radius:4px;padding:0 5px;margin:8px 0 3px}
+
+.kzrow{display:flex;flex-wrap:wrap;gap:6px;margin:10px 0}
+.kzrow span{font:600 24px Arial,sans-serif;min-width:44px;text-align:center;background:var(--card);border:1px solid var(--edge);border-radius:8px;padding:2px 8px}
+.hud{background:#1B1A17;border-radius:10px;padding:12px 16px;font-family:Arial,sans-serif;font-size:17px;line-height:1.6;color:#F2EEE6;margin-top:10px}
+.hud .big{font-size:24px;font-weight:700;color:#F5C842}
+.tofu{display:inline-block;width:.62em;height:.9em;border:1.5px solid currentColor;vertical-align:-.1em;margin:0 .04em;opacity:.85}
+
+.qa td{vertical-align:middle}
+.qa td:first-child{min-width:200px}
+.qa td small{display:block;color:var(--muted);font-size:13px;line-height:1.35}
+.qa button{font:600 14px var(--body);min-width:76px;border-radius:6px;border:1.5px solid var(--edge);background:var(--card);color:var(--muted);padding:5px 8px;cursor:pointer}
+.qa button.p{border-color:var(--ok);color:var(--ok)}
+.qa button.f{border-color:var(--bad);color:var(--bad)}
+.qa th small{display:block;font:400 12.5px var(--body);letter-spacing:0;text-transform:none;color:var(--muted)}
+</style>
+
+<div class="wrap">
+<header class="hero">
+  <div>
+    <div class="eyebrow">Game Development Fundamentals · Weeks 14–15 · Lecture</div>
+    <h1>SHIP IT<span class="dot">.</span></h1>
+    <p class="lead">Two weeks, your own game ready for the store: ads that pay without driving players away, a signed build, a store page in three languages, and proof that it runs on real phones.</p>
+    <div class="chips">
+      <span class="chip">AdMob · Android App Bundle · Object pooling · Localization</span>
+      <span class="chip">Assignment 14–15: <b>Release Sprint</b> · 25 points</span>
+    </div>
+    <p class="muted" style="margin-top:14px">The panel plans the ads for one 15-minute session. It starts with a typical first try. Change the rules until the red lines disappear.</p>
+  </div>
+  <div class="lab" id="adLab" aria-label="Ad timing simulator">
+    <div class="ttl">One player · 15-minute session · ad timing</div>
+    <div class="tl"><svg id="adSvg" viewBox="0 0 640 204" role="img" aria-label="Session timeline"></svg></div>
+    <div class="legend">
+      <span><i style="background:#2E8B4A"></i>Level</span><span><i style="background:#6B675F"></i>Menu</span><span><i style="background:#4C483F"></i>Results</span>
+      <span><i style="background:#FF6100"></i>Interstitial</span><span><i style="background:#F5C842"></i>Rewarded</span><span><i style="background:#4F8EF7"></i>Banner visible</span><span><i style="background:#C8352B"></i>Death</span>
+    </div>
+    <div class="ctlrow">
+      <span class="lb">Interstitial</span>
+      <div class="segs" data-k="inter">
+        <button class="seg on" type="button" data-v="every">After every level</button>
+        <button class="seg" type="button" data-v="timer">Every 2 min, even mid-level</button>
+        <button class="seg" type="button" data-v="cap">Between levels, ≥ 3 min apart</button>
+      </div>
+      <span class="lb">Rewarded</span>
+      <div class="segs" data-k="rew">
+        <button class="seg" type="button" data-v="off">Off</button>
+        <button class="seg on" type="button" data-v="offer">On death: +1 life, player chooses</button>
+        <button class="seg" type="button" data-v="forced">Auto-plays on every death</button>
+      </div>
+      <span class="lb">Banner</span>
+      <div class="segs" data-k="ban">
+        <button class="seg" type="button" data-v="menus">In menus only</button>
+        <button class="seg on" type="button" data-v="always">Always on screen</button>
+      </div>
+    </div>
+    <div class="stats">
+      <div class="stat"><b id="adI">0</b><span>interstitials</span></div>
+      <div class="stat"><b id="adR">0</b><span>rewarded views</span></div>
+      <div class="stat"><b id="adT">0:00</b><span>ad time</span></div>
+      <div class="stat"><b id="adP">0:00</b><span>play time</span></div>
+    </div>
+    <div class="mhead"><span>Annoyance</span><b id="adAnnoyT"></b></div>
+    <div class="meter"><i id="adMeter"></i></div>
+    <div class="verdict" id="adWarn" aria-live="polite"></div>
+    <div class="readout">Interstitial 15 s · rewarded 30 s. Ad time pushes play out of the 15 minutes. Teaching model: the annoyance weights are made up to show the trend.</div>
+  </div>
+</header>
+
+<div class="part"><span>Stage 1</span> Ads · privacy</div>
+
+<h2><span class="n">1.</span> Two weeks, your game, one release</h2>
+<p class="lead">You take your own game from weeks 9–13 and make it ready for the store. This is individual work: you do all three release parts yourself.</p>
+<div class="tablebox"><table>
+<tr><th>Release part</th><th>You do</th><th>Done means</th></tr>
+<tr><td><span class="ptag pA">A</span> Ads + privacy policy</td><td>AdMob plugin, test ad units, banner · interstitial · rewarded by the rules in section 2, UMP consent, the privacy policy page</td><td>Test ads show in the build. A life only after a full rewarded view. Policy URL is live and linked in Settings.</td></tr>
+<tr><td><span class="ptag pB">B</span> Release build + performance</td><td>Player settings, keystore, the signed .aab, object pools, Profiler, a test on 2 phones</td><td>Signed .aab with a new version code. Profiler screenshots before and after pooling. A short clip on each phone.</td></tr>
+<tr><td><span class="ptag pC">C</span> Store page + localization</td><td>Listing texts, icon, feature graphic, screenshots, kk / ru / en in the game</td><td>Store page draft inside every limit. The game switches kk / ru / en and shows every Kazakh letter.</td></tr>
+</table></div>
+<p class="muted">Analytics and the three-phone test matrix later in this lecture are tools for your final project; Assignment 14–15 grades A, B and C.</p>
+<div class="grid2">
+  <div class="card"><div class="tag">Week 14 · each part works alone</div>
+  <p>By the end of the week: test ads show, a signed build installs on your phone, store texts are drafted.</p></div>
+  <div class="card"><div class="tag">Week 15 · one release candidate</div>
+  <p>Raise the version code, build the release candidate, test it on 2 phones, fix, rebuild. Then the store page and the video.</p></div>
+</div>
+<div class="callout"><b class="k">Your work is in your commits through the two weeks.</b> At the defense you explain any line of your code.</div>
+
+<h2><span class="n">2.</span> Ads with AdMob</h2>
+<p class="lead">AdMob is Google's ad network for mobile apps. You add the Google Mobile Ads Unity plugin, initialize it once at launch, and use Google's test ad units until the final release build.</p>
+<div class="grid3">
+  <div class="card"><div class="tag">Rewarded</div><p>The player chooses it: a <b>“+1 life (ad)”</b> button on the death screen. The reward comes only after the full ad.</p></div>
+  <div class="card"><div class="tag">Interstitial</div><p>Full screen, only at natural breaks: after the results screen, never in a level. Our rule: at most one per 3 minutes.</p></div>
+  <div class="card"><div class="tag">Banner</div><p>A strip in menus and on the results screen. Never over the joystick, buttons or HUD.</p></div>
+</div>
+
+<h3 class="sub">During development: Google's test ad units only</h3>
+<div class="tablebox"><table>
+<tr><th>Format</th><th>Android test ID</th><th>iOS test ID</th></tr>
+<tr><td>Banner (fixed size)</td><td><code>ca-app-pub-3940256099942544/6300978111</code></td><td><code>ca-app-pub-3940256099942544/2934735716</code></td></tr>
+<tr><td>Interstitial</td><td><code>ca-app-pub-3940256099942544/1033173712</code></td><td><code>ca-app-pub-3940256099942544/4411468910</code></td></tr>
+<tr><td>Rewarded</td><td><code>ca-app-pub-3940256099942544/5224354917</code></td><td><code>ca-app-pub-3940256099942544/1712485313</code></td></tr>
+</table></div>
+<div class="callout"><b class="k">Never tap your own live ads,</b> not even to check where they lead. Google counts it as invalid activity and can disable your AdMob account. Test ads carry a “Test Ad” label and are safe to tap. Your real ad unit IDs go only into the final store build.</div>
+
+<ul class="rules">
+  <li><b>Install the plugin:</b> OpenUPM (<code>openupm add com.google.ads.mobile</code>) or the .unitypackage from Google's GitHub releases → Assets → Import Package → Custom Package.</li>
+  <li><b>App ID:</b> Assets → Google Mobile Ads → Settings. Paste your AdMob app IDs for Android and iOS.</li>
+  <li><b>Minimum API Level 24:</b> the plugin needs Android 7.0 or newer (section 4).</li>
+  <li><b>Initialize once,</b> after the consent check from section 3.</li>
+</ul>
+<pre class="code"><b>using</b> GoogleMobileAds.Api;
+<b>using</b> GoogleMobileAds.Common;
+<b>using</b> UnityEngine;
+
+<b>public class</b> Ads : MonoBehaviour
+{
+<b>#if</b> UNITY_ANDROID   <span class="c">// Google's TEST units: safe to tap</span>
+    <b>const string</b> RewardedId = "ca-app-pub-3940256099942544/5224354917";
+    <b>const string</b> InterId    = "ca-app-pub-3940256099942544/1033173712";
+<b>#else</b>               <span class="c">// iOS</span>
+    <b>const string</b> RewardedId = "ca-app-pub-3940256099942544/1712485313";
+    <b>const string</b> InterId    = "ca-app-pub-3940256099942544/4411468910";
+<b>#endif</b>
+    RewardedAd rewarded;
+    InterstitialAd inter;
+    <b>float</b> lastFullScreenAd = -999f;   <span class="c">// realtime of the last full-screen ad</span>
+
+    <b>public void</b> Init()   <span class="c">// once per launch, after consent (section 3)</span>
+    {
+        MobileAds.Initialize((InitializationStatus status) =&gt;
+        {
+            LoadRewarded();
+            LoadInterstitial();
+        });
+    }
+    <span class="c">// LoadRewarded, ShowRewarded, LoadInterstitial: the next two blocks</span>
+}</pre>
+
+<h3 class="sub">The rewarded flow</h3>
+<div class="svgbox"><svg viewBox="0 0 760 190" role="img" aria-label="Rewarded flow: load the ad, show the plus one life button when ready, the player taps and Show runs. Watched to the end gives the reward. Closed early gives nothing. Both then load the next ad.">
+  <defs><marker id="ar" markerWidth="8" markerHeight="8" refX="7" refY="4" orient="auto"><path d="M0 0 L8 4 L0 8 Z" fill="#FF6100"/></marker></defs>
+  <g font-size="14" text-anchor="middle" fill="#fff">
+    <rect x="10" y="16" width="140" height="48" rx="10" fill="#6B675F"/><text x="80" y="45">RewardedAd.Load</text>
+    <rect x="200" y="16" width="210" height="48" rx="10" fill="#6B675F"/><text x="305" y="37">CanShowAd() is true →</text><text x="305" y="55">show the “+1 life” button</text>
+    <rect x="460" y="16" width="170" height="48" rx="10" fill="#FF6100"/><text x="545" y="37">Player taps</text><text x="545" y="55">Show(reward =&gt; …)</text>
+    <rect x="300" y="122" width="250" height="48" rx="10" fill="#2E8B4A"/><text x="425" y="143">Watched to the end</text><text x="425" y="161">reward callback → Revive()</text>
+    <rect x="590" y="122" width="160" height="48" rx="10" fill="#C8352B"/><text x="670" y="143">Closed early</text><text x="670" y="161">no reward</text>
+    <rect x="10" y="122" width="230" height="48" rx="10" fill="#6B675F"/><text x="125" y="143">OnAdFullScreenContentClosed</text><text x="125" y="161">→ load the next ad</text>
+  </g>
+  <g stroke="#FF6100" stroke-width="2" fill="none" marker-end="url(#ar)">
+    <path d="M150 40 L196 40"/><path d="M410 40 L456 40"/>
+    <path d="M520 64 L470 118"/><path d="M590 64 L650 118"/>
+    <path d="M300 146 L244 146"/><path d="M670 170 C 640 188 300 190 200 172"/>
+    <path d="M80 122 L80 68"/>
+  </g>
+</svg></div>
+<pre class="code"><b>void</b> LoadRewarded()
+{
+    <b>if</b> (rewarded != <b>null</b>) { rewarded.Destroy(); rewarded = <b>null</b>; }
+    RewardedAd.Load(RewardedId, <b>new</b> AdRequest(), (RewardedAd ad, LoadAdError error) =&gt;
+    {
+        <b>if</b> (error != <b>null</b>) { Debug.LogWarning("Rewarded not loaded: " + error); <b>return</b>; }
+        rewarded = ad;
+        rewarded.OnAdFullScreenContentClosed += LoadRewarded;   <span class="c">// preload the next one</span>
+    });
+}
+
+<b>public bool</b> RewardReady =&gt; rewarded != <b>null</b> &amp;&amp; rewarded.CanShowAd();   <span class="c">// button visible only then</span>
+
+<b>public void</b> ShowRewarded(System.Action giveReward)   <span class="c">// the player tapped "+1 life (ad)"</span>
+{
+    <b>if</b> (!RewardReady) <b>return</b>;
+    lastFullScreenAd = Time.realtimeSinceStartup;
+    rewarded.Show((Reward reward) =&gt;
+    {
+        <span class="c">// the ONLY place to give the reward: the player watched to the end</span>
+        MobileAdsEventExecutor.ExecuteInUpdate(giveReward);
+    });
+}</pre>
+<pre class="code"><b>void</b> LoadInterstitial()
+{
+    <b>if</b> (inter != <b>null</b>) { inter.Destroy(); inter = <b>null</b>; }
+    InterstitialAd.Load(InterId, <b>new</b> AdRequest(), (InterstitialAd ad, LoadAdError error) =&gt;
+    {
+        <b>if</b> (error != <b>null</b>) <b>return</b>;
+        inter = ad;
+        inter.OnAdFullScreenContentClosed += LoadInterstitial;
+    });
+}
+
+<b>public void</b> OnResultsClosed()   <span class="c">// a natural break: never call it mid-level</span>
+{
+    <b>bool</b> cooledDown = Time.realtimeSinceStartup - lastFullScreenAd &gt;= 180f;   <span class="c">// 3 min since ANY ad</span>
+    <b>if</b> (cooledDown &amp;&amp; inter != <b>null</b> &amp;&amp; inter.CanShowAd())
+    {
+        lastFullScreenAd = Time.realtimeSinceStartup;
+        inter.Show();
+    }
+}</pre>
+<ul class="rules">
+  <li><b>Banner:</b> <code>new BannerView(id, AdSize.Banner, AdPosition.Top)</code>, then <code>LoadAd(new AdRequest())</code> on the menu. Call <code>Destroy()</code> when the level starts.</li>
+  <li><b>Threads:</b> ad callbacks can arrive on a background thread. Wrap code that touches GameObjects in <code>MobileAdsEventExecutor.ExecuteInUpdate(…)</code>. <code>MobileAds.RaiseAdEventsOnUnityMainThread = true</code> does it for every event (default false); Google recommends the per-event way.</li>
+</ul>
+
+<h2><span class="n">3.</span> Privacy policy and consent</h2>
+<p class="lead">Ads and analytics collect data about players. Google Play needs a privacy policy for every app. Players in the EEA, the UK and Switzerland must see a consent message before you request ads.</p>
+<div class="grid2">
+  <div class="card"><div class="tag">Privacy policy page</div>
+    <p><b>Write:</b> who you are and a contact email; which data the game and its SDKs collect (AdMob, Firebase Analytics) and why; links to Google's privacy policy; how a player asks you to delete data.</p>
+    <p><b>Publish:</b> a public web page, for example on GitHub Pages. No PDF. Put the URL on your store page draft and inside the game: Settings → Privacy policy.</p>
+    <p class="muted">The Data safety answers in your store page draft (section 6) must say the same as the page.</p></div>
+  <div class="card"><div class="tag">Consent with Google's UMP SDK</div>
+    <p><b>1.</b> AdMob → Privacy &amp; messaging: create a European regulations message (EEA, UK, Switzerland).</p>
+    <p><b>2.</b> Every launch: <code>ConsentInformation.Update</code>, then <code>ConsentForm.LoadAndShowConsentFormIfRequired</code>.</p>
+    <p><b>3.</b> Request ads only when <code>ConsentInformation.CanRequestAds()</code> is true.</p>
+    <p><b>4.</b> Settings: a “Privacy options” button when <code>PrivacyOptionsRequirementStatus</code> says it is required. It opens <code>ConsentForm.ShowPrivacyOptionsForm</code>.</p>
+    <p><b>5.</b> Test from Almaty: <code>ConsentDebugSettings</code> with <code>DebugGeography.EEA</code> and your test device ID.</p></div>
+</div>
+<pre class="code"><b>using</b> GoogleMobileAds.Ump.Api;
+<b>using</b> UnityEngine;
+
+<b>public class</b> Consent : MonoBehaviour
+{
+    [SerializeField] Ads ads;
+
+    <b>void</b> Start()   <span class="c">// every launch, before any ad request</span>
+    {
+        ConsentInformation.Update(<b>new</b> ConsentRequestParameters(), (FormError updateError) =&gt;
+        {
+            <b>if</b> (updateError != <b>null</b>) { Debug.LogWarning(updateError.Message); <b>return</b>; }   <span class="c">// no ads this launch</span>
+            ConsentForm.LoadAndShowConsentFormIfRequired((FormError formError) =&gt; TryStartAds());
+        });
+    }
+
+    <b>void</b> TryStartAds()
+    {
+        <b>if</b> (ConsentInformation.CanRequestAds()) ads.Init();   <span class="c">// MobileAds.Initialize + first loads</span>
+    }
+}</pre>
+
+<div class="part"><span>Stage 2</span> Build · performance · store</div>
+
+<h2><span class="n">4.</span> Release build for Android</h2>
+<p class="lead">Google Play needs a signed Android App Bundle (.aab); an .apk is only for your own test phones. Set these fields once in <b class="k">Edit → Project Settings → Player → Android tab</b>, then raise one number for every upload.</p>
+<div class="tablebox"><table>
+<tr><th>Field</th><th>Where</th><th>Set to</th></tr>
+<tr><td>Company Name · Product Name</td><td>top of Player settings</td><td>your studio name · the game's name on the phone</td></tr>
+<tr><td>Package Name</td><td>Other Settings → Identification → Override Default Package Name ✓</td><td><code>com.team.game</code>, e.g. <code>com.teambarys.barysrun</code>. Letters, digits, underscores. Permanent on Google Play.</td></tr>
+<tr><td>Version</td><td>Identification</td><td><code>1.0.0</code>: players see it</td></tr>
+<tr><td>Bundle Version Code</td><td>Identification</td><td><code>1</code>, then <code>2</code>, <code>3</code>… <b>+1 for every upload.</b> Google Play refuses a code it has already seen.</td></tr>
+<tr><td>Minimum API Level</td><td>Identification</td><td>API level 24: AdMob and Firebase need it</td></tr>
+<tr><td>Target API Level</td><td>Identification</td><td>API level 36 or higher: Google Play's rule for new apps. Needs Unity 6000.0.46f1 or newer.</td></tr>
+<tr><td>Scripting Backend</td><td>Other Settings → Configuration</td><td>IL2CPP</td></tr>
+<tr><td>Target Architectures</td><td>Other Settings → Android Application Configuration</td><td>ARM64 ✓. Google Play requires 64-bit; ARM64 needs IL2CPP.</td></tr>
+<tr><td>Icon</td><td>Default Icon + Icon section (Adaptive, Round, Legacy)</td><td>made from your 512 × 512 store icon</td></tr>
+<tr><td>Keystore</td><td>Publishing Settings → Keystore Manager</td><td>see below</td></tr>
+</table></div>
+<div class="grid2">
+  <ul class="rules" style="margin:0">
+    <li><b>Open:</b> Player → Android → Publishing Settings → Keystore Manager.</li>
+    <li><b>Create:</b> Keystore → Create New → <b>In Dedicated Location</b>. The file lives outside the project folder, so Git never sees it.</li>
+    <li><b>Passwords:</b> one for the keystore, then add a key: Alias, Password, Validity (years). Keep the default 50.</li>
+    <li><b>Use it:</b> Publishing Settings → Custom Keystore ✓, pick the file and the alias.</li>
+  </ul>
+  <div class="callout" style="margin:0"><b class="k">The keystore signs every update.</b> Lose it and you cannot upload until Google resets your upload key (Play Console → Request upload key reset).
+  Keep two copies: a private cloud drive and one USB stick. Never commit <code>.keystore</code>, <code>.jks</code> or passwords: add them to <code>.gitignore</code>.</div>
+</div>
+<div class="grid3">
+  <div class="card"><div class="tag">Store build</div><p>File → Build Profiles → Android, make it active. Development Build off. <b>Build App Bundle (Google Play)</b> ✓. Build → <code>.aab</code>.</p></div>
+  <div class="card"><div class="tag">QA build</div><p>Build App Bundle off → <code>.apk</code>. Phone on USB, pick it in Run Device, Build and Run.</p></div>
+  <div class="card"><div class="tag">iOS</div><p>Android is the release target for everyone. If you have a Mac you may also build for iOS: Build Profiles → iOS → Build gives an Xcode project, signed in Xcode.</p></div>
+</div>
+
+<h2><span class="n">5.</span> Object pooling: stop the stutter</h2>
+<p class="lead">Instantiate and Destroy on every shot leave garbage in memory. When the garbage collector (GC) cleans it, that frame runs past its budget (33 ms at 30 FPS, 16.7 ms at 60 FPS) and the game stutters. A pool creates the objects once and switches them on and off.</p>
+<section class="lab" id="poolLab" aria-label="Object pooling demo">
+  <div class="cvbox"><canvas id="poolCv" role="img" aria-label="A turret fires bullets. Below, a graph of managed memory over the last 8 seconds."></canvas></div>
+  <div class="ctlrow">
+    <span class="lb">Mode</span>
+    <div class="segs" data-k="mode">
+      <button class="seg on" type="button" data-v="inst">Instantiate / Destroy</button>
+      <button class="seg" type="button" data-v="pool">Object pool</button>
+    </div>
+    <span class="lb">Fire rate</span>
+    <div class="segs" data-k="rate">
+      <button class="seg" type="button" data-v="5">5 / s</button>
+      <button class="seg on" type="button" data-v="15">15 / s</button>
+      <button class="seg" type="button" data-v="30">30 / s</button>
+    </div>
+  </div>
+  <div class="stats">
+    <div class="stat"><b id="pCreated">0</b><span>objects created</span></div>
+    <div class="stat"><b id="pReused">0</b><span>objects reused</span></div>
+    <div class="stat"><b id="pDestroyed">0</b><span>destroyed</span></div>
+    <div class="stat"><b id="pGc">0</b><span>GC pauses</span></div>
+  </div>
+  <div class="readout" id="poolRead"></div>
+</section>
+<h3 class="sub">Before: a new object every shot</h3>
+<pre class="code"><b>public void</b> Fire()
+{
+    Instantiate(bulletPrefab, muzzle.position, muzzle.rotation);
+}
+<span class="c">// in Bullet: Destroy(gameObject, 2f);</span></pre>
+<h3 class="sub">After: one pool, the same bullets again and again</h3>
+<p>Pool bullets, hit particles, coins, damage numbers and enemies in waves: anything that spawns more than about once per second.</p>
+<pre class="code"><b>using</b> UnityEngine;
+<b>using</b> UnityEngine.Pool;
+
+<b>public class</b> Turret : MonoBehaviour
+{
+    [SerializeField] Bullet bulletPrefab;
+    [SerializeField] Transform muzzle;
+    ObjectPool&lt;Bullet&gt; pool;
+
+    <b>void</b> Awake()
+    {
+        pool = <b>new</b> ObjectPool&lt;Bullet&gt;(
+            createFunc: () =&gt; { Bullet b = Instantiate(bulletPrefab); b.pool = pool; <b>return</b> b; },
+            actionOnGet: b =&gt; b.gameObject.SetActive(<b>true</b>),
+            actionOnRelease: b =&gt; b.gameObject.SetActive(<b>false</b>),
+            actionOnDestroy: b =&gt; Destroy(b.gameObject),   <span class="c">// only when the pool is full</span>
+            collectionCheck: <b>true</b>, defaultCapacity: 20, maxSize: 100);
+    }
+
+    <b>public void</b> Fire()
+    {
+        Bullet b = pool.Get();   <span class="c">// reuses an inactive bullet, creates one only if none is left</span>
+        b.transform.SetPositionAndRotation(muzzle.position, muzzle.rotation);
+    }
+}</pre>
+<pre class="code"><b>using</b> UnityEngine;
+<b>using</b> UnityEngine.Pool;
+
+<b>public class</b> Bullet : MonoBehaviour
+{
+    <b>public</b> ObjectPool&lt;Bullet&gt; pool;
+    <b>float</b> life;
+
+    <b>void</b> OnEnable() { life = 2f; }   <span class="c">// reset state every time it leaves the pool</span>
+
+    <b>void</b> Update()
+    {
+        transform.Translate(Vector3.right * 12f * Time.deltaTime);
+        life -= Time.deltaTime;
+        <b>if</b> (life &lt;= 0f) Despawn();
+    }
+
+    <b>void</b> OnTriggerEnter2D(Collider2D other) { Despawn(); }
+
+    <b>void</b> Despawn()
+    {
+        <b>if</b> (gameObject.activeSelf) pool.Release(<b>this</b>);   <span class="c">// never Destroy(gameObject)</span>
+    }
+}</pre>
+<h3 class="sub">Prove it in the Profiler</h3>
+<ul class="rules">
+  <li><b>1 · Build:</b> File → Build Profiles → Android: <b>Development Build</b> ✓ and <b>Autoconnect Profiler</b> ✓. Phone on USB → Build and Run.</li>
+  <li><b>2 · Connect:</b> Window → Analysis → Profiler (<kbd>Ctrl</kbd> + <kbd>7</kbd>). Not connected? Pick the phone in the Target Selection dropdown next to the Record button.</li>
+  <li><b>3 · Measure:</b> CPU Usage module → Hierarchy → sort by <b>GC Alloc</b>. Shoot for 30 seconds. Open <code>BehaviourUpdate</code> and find your script, for example <code>Turret.Update()</code>: its GC Alloc includes every <code>Instantiate</code> in <code>Fire()</code>.</li>
+  <li><b>4 · Compare:</b> repeat with the pooled version. Screenshot both: the GC Alloc column and the GarbageCollector line in the CPU chart.</li>
+</ul>
+<div class="callout"><b class="k">Development builds run slower.</b> Use them to find the cause. Measure FPS for QA (section 9) on the build without Development Build.</div>
+
+<h2><span class="n">6.</span> The store page</h2>
+<p class="lead">Players see the icon, the name and the first screenshots, then decide. Google Play also checks every size and limit below. Type your own name and short description into the mock-up.</p>
+<div class="storewrap">
+  <section class="lab" aria-label="Store page mock-up">
+    <div class="fld"><label for="stName">App name</label><input id="stName" type="text" maxlength="60" value="Barys Run: Mountain Dash"><span class="cnt" id="stNameN"></span></div>
+    <div class="fld"><label for="stShort">Short description</label><input id="stShort" type="text" maxlength="160" value="Run down the Tian Shan as a snow leopard. Dodge rocks, grab apples, go further."><span class="cnt" id="stShortN"></span></div>
+    <div class="store">
+      <div class="st-top">
+        <svg viewBox="0 0 64 64" aria-hidden="true"><rect width="64" height="64" fill="#FF6100"/><circle cx="46" cy="18" r="8" fill="#FFE2B8"/><path d="M0 64 L22 28 L34 44 L44 32 L64 58 L64 64 Z" fill="#FFFFFF"/><path d="M22 28 L28 38 L18 40 Z" fill="#E8E3D9"/></svg>
+        <div class="st-meta"><b id="mkName"></b><span>Team Barys</span><span>Contains ads</span></div>
+      </div>
+      <div class="ann">Icon 512 × 512 · name ≤ 30</div>
+      <div class="st-row"><div><b>3+</b>IARC rating</div><div><b>kk · ru · en</b>languages</div></div>
+      <div class="st-btn">Install</div>
+      <div class="ann">Feature graphic 1024 × 500</div>
+      <div class="st-img"><svg viewBox="0 0 1024 500" aria-hidden="true"><rect width="1024" height="500" fill="#7CC0EA"/><circle cx="820" cy="120" r="60" fill="#FFE2B8"/><path d="M0 500 L250 180 L400 330 L560 150 L800 420 L1024 260 L1024 500 Z" fill="#F2EEE6"/><path d="M0 500 L180 380 L420 470 L700 360 L1024 470 L1024 500 Z" fill="#5E9440"/><text x="60" y="140" font-size="96" font-weight="700" fill="#26241F" font-family="Arial, sans-serif">BARYS RUN</text></svg></div>
+      <div class="ann">Screenshots ≥ 2 · we make 4+ · 16:9</div>
+      <div class="st-shots st-img" id="mkShots"></div>
+      <div class="st-about"><b>About this game →</b><p id="mkShort"></p></div>
+      <div class="ann">Short description ≤ 80</div>
+      <div class="st-pp">Privacy policy · teambarys.github.io/barys-run/privacy</div>
+    </div>
+    <div class="readout">A mock-up drawn for this lecture. Counters turn red past Google's limits.</div>
+  </section>
+  <div class="tablebox" style="margin:0"><table>
+    <tr><th>Item</th><th>Google Play rule</th></tr>
+    <tr><td>App name</td><td>up to 30 characters</td></tr>
+    <tr><td>Short description</td><td>up to 80 characters</td></tr>
+    <tr><td>Full description</td><td>up to 4000 characters</td></tr>
+    <tr><td>App icon</td><td>512 × 512 px, 32-bit PNG with alpha, up to 1024 KB</td></tr>
+    <tr><td>Feature graphic</td><td>1024 × 500 px, JPEG or 24-bit PNG, no alpha</td></tr>
+    <tr><td>Screenshots</td><td>at least 2, up to 8 per device type; JPEG or 24-bit PNG; each side 320–3840 px. For games Google strongly recommends 3+ landscape 16:9 shots at 1920 × 1080 or more. We make 4+.</td></tr>
+    <tr><td>Contact email</td><td>required</td></tr>
+  </table></div>
+</div>
+<div class="callout"><b class="k">You do not publish in this course.</b> You prepare everything up to the Publish button: the signed AAB that installs on phones,
+the complete store page draft and the privacy policy. Real publishing needs a Google Play developer account (a one-time fee), and new personal accounts
+must first run a closed test with at least <b>12 testers</b> for <b>14 days</b> in a row. That does not fit into weeks 14–15. You can publish later, on your own.</div>
+<h3 class="sub">What Play Console will ask you later: prepare the answers now</h3>
+<ul class="rules">
+  <li><b>Privacy policy:</b> the URL from section 3.</li>
+  <li><b>Ads:</b> declare that the app contains ads. The listing then shows “Contains ads”.</li>
+  <li><b>Content rating:</b> answer the IARC questionnaire. Apps without a rating are removed from Google Play.</li>
+  <li><b>Data safety:</b> what the game and its SDKs collect. Write it in your store page draft; it must match the privacy policy.</li>
+</ul>
+
+<div class="part"><span>Stage 3</span> Languages · data · QA</div>
+
+<h2><span class="n">7.</span> Localization: kk · ru · en</h2>
+<p class="lead">Your players read Kazakh, Russian and English. Unity's Localization package swaps every text when the player picks a language in Settings.</p>
+<ul class="rules">
+  <li><b>Install:</b> Package Manager → Unity Registry → Localization → Install.</li>
+  <li><b>Settings:</b> Edit → Project Settings → Localization → Create. Locale Generator: tick Kazakh (kk), Russian (ru), English (en) → Generate Locales. Set the Specific Locale Selector to your start language.</li>
+  <li><b>Table:</b> Window → Asset Management → Localization Tables → New Table Collection → String Table Collection, name it <code>UI</code>. One key per text, all three columns filled.</li>
+  <li><b>Texts:</b> right-click the TextMeshPro component → Localize. Unity adds a <b>Localize String Event</b>; pick the key in String Reference. (By hand: Add Component → Localize String Event, then link its Update String event to the text.)</li>
+  <li><b>Test:</b> the Game view locale menu (enable it in Edit → Preferences → Localization). In the build, use your own buttons below.</li>
+</ul>
+<div class="tablebox"><table>
+<tr><th>Key</th><th>kk</th><th>ru</th><th>en</th></tr>
+<tr><td><code>btn_play</code></td><td>Ойнау</td><td>Играть</td><td>Play</td></tr>
+<tr><td><code>btn_continue</code></td><td>Әрі қарай</td><td>Продолжить</td><td>Continue</td></tr>
+<tr><td><code>btn_settings</code></td><td>Баптаулар</td><td>Настройки</td><td>Settings</td></tr>
+<tr><td><code>lbl_score</code></td><td>Ұпай</td><td>Очки</td><td>Score</td></tr>
+<tr><td><code>msg_level_done</code></td><td>Деңгей аяқталды!</td><td>Уровень пройден!</td><td>Level complete!</td></tr>
+<tr><td><code>btn_extra_life</code></td><td>+1 өмір (жарнама)</td><td>+1 жизнь (реклама)</td><td>+1 life (ad)</td></tr>
+</table></div>
+<pre class="code"><b>using</b> System.Collections;
+<b>using</b> UnityEngine;
+<b>using</b> UnityEngine.Localization.Settings;
+
+<b>public class</b> LanguageMenu : MonoBehaviour
+{
+    IEnumerator Start()
+    {
+        <b>yield return</b> LocalizationSettings.InitializationOperation;   <span class="c">// wait for the tables</span>
+        SelectLocale(PlayerPrefs.GetString("lang", "kk"));
+    }
+
+    <b>public void</b> SelectLocale(<b>string</b> code)   <span class="c">// buttons pass "kk", "ru" or "en"</span>
+    {
+        <b>var</b> locale = LocalizationSettings.AvailableLocales.GetLocale(code);
+        <b>if</b> (locale == <b>null</b>) <b>return</b>;
+        LocalizationSettings.SelectedLocale = locale;
+        PlayerPrefs.SetString("lang", code);   <span class="c">// remembered after a restart (week 11)</span>
+    }
+}</pre>
+<h3 class="sub">Kazakh letters: check the font</h3>
+<p>Many fonts that cover Russian still miss the nine Kazakh letters. TextMeshPro then draws a box □ and writes a warning to the Console.</p>
+<div class="kzrow" aria-label="Kazakh letters">
+  <span>Ә ә</span><span>Ғ ғ</span><span>Қ қ</span><span>Ң ң</span><span>Ө ө</span><span>Ұ ұ</span><span>Ү ү</span><span>Һ һ</span><span>І і</span>
+</div>
+<section class="lab" id="kzLab" aria-label="Kazakh font check">
+  <div class="segs" data-k="kz">
+    <button class="seg on" type="button" data-v="ru">TMP font: Latin + Russian only</button>
+    <button class="seg" type="button" data-v="full">TMP font: with Kazakh letters</button>
+  </div>
+  <div class="hud" id="kzHud" lang="kk"></div>
+  <div class="verdict" id="kzNote" aria-live="polite"></div>
+</section>
+<ul class="rules">
+  <li><b>Font Asset Creator:</b> Window → TextMesh Pro → Font Asset Creator. Source font: one that has all nine letters.</li>
+  <li><b>Character Set:</b> Custom Characters. Paste the Latin and Russian alphabets plus <code>ӘәҒғҚқҢңӨөҰұҮүҺһІі</code>.</li>
+  <li><b>Check:</b> switch to kk and open every screen. One box anywhere means the font asset is wrong.</li>
+</ul>
+
+<h2><span class="n">8.</span> Analytics: see where players quit</h2>
+<p class="lead">Firebase Analytics sends events from the game to the Firebase console. Three events are enough to see which level is too hard and whether players want the extra life.</p>
+<div class="tablebox"><table>
+<tr><th>Event</th><th>Parameters</th><th>Answers</th></tr>
+<tr><td><code>level_start</code></td><td><code>level_name</code></td><td>How far do players get?</td></tr>
+<tr><td><code>level_complete</code></td><td><code>level_name</code>, <code>time_sec</code>, <code>deaths</code></td><td>Which level is too hard?</td></tr>
+<tr><td><code>ad_reward_earned</code></td><td><code>placement</code></td><td>Do players take the +1 life?</td></tr>
+</table></div>
+<p class="muted"><code>level_start</code> is one of Google's recommended game events (<code>FirebaseAnalytics.EventLevelStart</code>). The other two are your own custom events.</p>
+<pre class="code"><b>using</b> Firebase.Analytics;
+
+<b>public static class</b> GameEvents   <span class="c">// call only after Firebase reports dependencies Available</span>
+{
+    <b>public static void</b> LevelStart(<b>int</b> level)
+    {
+        FirebaseAnalytics.LogEvent(FirebaseAnalytics.EventLevelStart,
+            <b>new</b> Parameter(FirebaseAnalytics.ParameterLevelName, "level_" + level));
+    }
+
+    <b>public static void</b> LevelComplete(<b>int</b> level, <b>float</b> seconds, <b>int</b> deaths)
+    {
+        FirebaseAnalytics.LogEvent("level_complete",
+            <b>new</b> Parameter(FirebaseAnalytics.ParameterLevelName, "level_" + level),
+            <b>new</b> Parameter("time_sec", seconds),
+            <b>new</b> Parameter("deaths", deaths));
+    }
+
+    <b>public static void</b> AdRewardEarned(<b>string</b> placement)   <span class="c">// e.g. "extra_life"</span>
+    {
+        FirebaseAnalytics.LogEvent("ad_reward_earned", <b>new</b> Parameter("placement", placement));
+    }
+}</pre>
+<div class="grid2">
+  <div class="card"><div class="tag">Setup</div>
+    <p><b>1.</b> Firebase console → add a project → add a Unity app with the same package name as in Player settings (case-sensitive, cannot change later).</p>
+    <p><b>2.</b> Download <code>google-services.json</code> (Android) or <code>GoogleService-Info.plist</code> (iOS) into <code>Assets</code>.</p>
+    <p><b>3.</b> From the Firebase Unity SDK: Assets → Import Package → Custom Package → <code>FirebaseAnalytics.unitypackage</code>.</p>
+    <p><b>4.</b> At launch: <code>FirebaseApp.CheckAndFixDependenciesAsync()</code>. Log events after it reports Available.</p></div>
+  <div class="card"><div class="tag">Check in DebugView</div>
+    <p><code>adb shell setprop debug.firebase.analytics.app com.teambarys.barysrun</code></p>
+    <p>Firebase console → Analytics → DebugView. Play one level and watch the events arrive with their parameters. Screenshot it for the assignment.</p>
+    <p>Turn it off: <code>adb shell setprop debug.firebase.analytics.app .none.</code></p>
+    <p class="muted">Names: 1–40 letters, digits or underscores, starting with a letter. The <code>firebase_</code> prefix is reserved. Up to 25 parameters per event.</p></div>
+</div>
+
+<h2><span class="n">9.</span> QA on three phones</h2>
+<p class="lead">The Editor does not get hot, run out of memory or hide behind a notch. Test the release candidate on three different phones and write every bug so anyone can repeat it.</p>
+<div class="tablebox qa"><table>
+<thead><tr><th>Check</th><th>Phone 1<small>low-end Android</small></th><th>Phone 2<small>camera hole · 20:9</small></th><th>Phone 3<small>other brand or tablet</small></th></tr></thead>
+<tbody id="qaBody"></tbody>
+</table></div>
+<p class="muted" id="qaSum" aria-live="polite"></p>
+<h3 class="sub">One bug, one report</h3>
+<div class="doc">
+  <h4>BUG-07 · Extra life given when the rewarded ad is closed early</h4>
+  <div class="row"><b>Device</b><span>Phone 2 · Android 14 · build 1.0.0 (version code 5)</span></div>
+  <div class="row"><b>Steps</b><span>1. Die on level 2. 2. Tap “+1 life (ad)”. 3. Close the test ad after 2 seconds.</span></div>
+  <div class="row"><b>Expected</b><span>No extra life. The death screen stays.</span></div>
+  <div class="row"><b>Actual</b><span>The player revives with 1 life.</span></div>
+  <div class="row"><b>Severity</b><span>High: players get the reward without watching</span></div>
+  <div class="row"><b>Owner · status</b><span>Part A · fixed in version code 6 · retested on Phone 2 ✓</span></div>
+  <p style="margin:8px 0 0;color:#8A8478;font-size:12.5px">Example made up for this lecture.</p>
+</div>
+
+<h2><span class="n">10.</span> Working with an agent</h2>
+<p class="lead">AI chats and agents (Claude Code, Codex, Cursor) are allowed. You lead, the agent helps. Every assignment has a decision log, <code>DECISIONS.md</code>: 3–5 lines on what you asked, what the agent got wrong, what you changed and why.
+At the defense you explain any part of your code. Cannot explain → 0.</p>
+<div class="grid2">
+  <div class="card"><div class="tag">Let the agent scaffold</div>
+    <p>The ads manager from Google's samples · the ObjectPool boilerplate · the Firebase event helper · the list of string keys and a first ru / en draft · a first privacy policy draft · the QA matrix template.</p></div>
+  <div class="card"><div class="tag">You decide</div>
+    <p>Where ads appear and how often · what the reward is · the package name, version codes and where the keystore lives · what to pool and the pool sizes (from the Profiler) · which events answer your questions · the final Kazakh texts, read by a native speaker.</p></div>
+</div>
+<h3 class="sub">Typical agent mistakes on this topic</h3>
+<ul class="rules">
+  <li><b>Real ad unit IDs during testing.</b> Every ID in your dev build must start with <code>ca-app-pub-3940256099942544</code>.</li>
+  <li><b>Reward on close.</b> The agent revives the player in <code>OnAdFullScreenContentClosed</code>, so closing the ad early still pays. The reward belongs in the <code>Show(reward)</code> callback.</li>
+  <li><b>Keystore committed to a public repo, or created in a temp folder and lost.</b> Check <code>git status</code> and <code>.gitignore</code> before every push.</li>
+  <li><b>Bundle Version Code not increased.</b> Google Play refuses the upload.</li>
+  <li><b>Pools that never release objects:</b> <code>Get()</code> without <code>Release()</code>, or <code>Destroy()</code> on a pooled object. <code>CountAll</code> keeps growing.</li>
+  <li><b>Fonts without Kazakh letters.</b> The agent says “TextMeshPro supports Unicode”. Your font asset still has no ә ғ қ ң ө ұ ү һ і.</li>
+</ul>
+<h3 class="sub">Decision log: two example lines</h3>
+<div class="doc">
+  <div class="row"><b>W14 · Ads</b><span>Asked Codex for a rewarded ad script. It revived the player in OnAdFullScreenContentClosed, so closing the ad after 2 s still gave a life. Moved Revive() into the Show(reward) callback. Retested: closing early gives nothing.</span></div>
+  <div class="row"><b>W15 · Pool</b><span>Asked Claude Code to pool bullets. It called pool.Get() but Destroy() on hit, so CountAll grew past 600. Replaced Destroy with pool.Release(this) plus a guard against double release. Profiler: GC Alloc in Turret.Update() dropped to 0 B while shooting.</span></div>
+</div>
+
+<h2><span class="n">11.</span> Read more</h2>
+<div class="grid2">
+  <div class="card"><div class="tag">Unity and Firebase</div>
+  <p><a href="https://docs.unity3d.com/6000.0/Documentation/Manual/build-profiles.html" target="_blank" rel="noopener">Build Profiles</a> ·
+  <a href="https://docs.unity3d.com/6000.0/Documentation/Manual/android-BuildProcess.html" target="_blank" rel="noopener">Build for Android (AAB)</a> ·
+  <a href="https://docs.unity3d.com/6000.0/Documentation/Manual/class-PlayerSettingsAndroid.html" target="_blank" rel="noopener">Android Player settings</a> ·
+  <a href="https://docs.unity3d.com/6000.0/Documentation/Manual/android-requirements-and-compatibility.html" target="_blank" rel="noopener">Android requirements and API levels</a> ·
+  <a href="https://docs.unity3d.com/6000.0/Documentation/Manual/android-keystore-manager.html" target="_blank" rel="noopener">Keystore Manager</a> ·
+  <a href="https://docs.unity3d.com/6000.0/Documentation/Manual/android-keystore-create.html" target="_blank" rel="noopener">Create a keystore</a> ·
+  <a href="https://docs.unity3d.com/6000.0/Documentation/ScriptReference/Pool.ObjectPool_1.html" target="_blank" rel="noopener">ObjectPool&lt;T&gt;</a> ·
+  <a href="https://docs.unity3d.com/6000.0/Documentation/Manual/profiling-target-device.html" target="_blank" rel="noopener">Profile on a device</a> ·
+  <a href="https://docs.unity3d.com/6000.0/Documentation/Manual/ProfilerCPU.html" target="_blank" rel="noopener">CPU Usage module</a> ·
+  <a href="https://docs.unity3d.com/Packages/com.unity.localization@1.5/manual/QuickStartGuideWithVariants.html" target="_blank" rel="noopener">Localization quick start</a> ·
+  <a href="https://docs.unity3d.com/Packages/com.unity.ugui@2.0/manual/TextMeshPro/FontAssetsCreator.html" target="_blank" rel="noopener">TMP Font Asset Creator</a> ·
+  <a href="https://firebase.google.com/docs/unity/setup" target="_blank" rel="noopener">Firebase Unity setup</a> ·
+  <a href="https://firebase.google.com/docs/analytics/unity/events" target="_blank" rel="noopener">Log events (Unity)</a> ·
+  <a href="https://firebase.google.com/docs/reference/unity/class/firebase/analytics/firebase-analytics" target="_blank" rel="noopener">FirebaseAnalytics reference</a> ·
+  <a href="https://firebase.google.com/docs/analytics/debugview" target="_blank" rel="noopener">DebugView</a></p></div>
+  <div class="card"><div class="tag">AdMob and Google Play</div>
+  <p><a href="https://developers.google.com/admob/unity/quick-start" target="_blank" rel="noopener">AdMob Unity quick start</a> ·
+  <a href="https://developers.google.com/admob/unity/test-ads" target="_blank" rel="noopener">Test ads</a> ·
+  <a href="https://developers.google.com/admob/unity/rewarded" target="_blank" rel="noopener">Rewarded ads</a> ·
+  <a href="https://developers.google.com/admob/unity/interstitial" target="_blank" rel="noopener">Interstitial ads</a> ·
+  <a href="https://developers.google.com/admob/unity/banner" target="_blank" rel="noopener">Banner ads</a> ·
+  <a href="https://developers.google.com/admob/unity/global-settings" target="_blank" rel="noopener">Global settings (main thread)</a> ·
+  <a href="https://developers.google.com/admob/unity/privacy" target="_blank" rel="noopener">UMP consent</a> ·
+  <a href="https://support.google.com/admob/answer/10113207" target="_blank" rel="noopener">European regulations message</a> ·
+  <a href="https://support.google.com/admob/answer/3342099" target="_blank" rel="noopener">Prevent invalid activity</a> ·
+  <a href="https://support.google.com/googleplay/android-developer/answer/9859152" target="_blank" rel="noopener">Create and set up your app</a> ·
+  <a href="https://support.google.com/googleplay/android-developer/answer/9866151" target="_blank" rel="noopener">Graphic assets and screenshots</a> ·
+  <a href="https://support.google.com/googleplay/android-developer/answer/14151465" target="_blank" rel="noopener">Testing rules for new personal accounts</a> ·
+  <a href="https://support.google.com/googleplay/android-developer/answer/9859455" target="_blank" rel="noopener">App content and ads declaration</a> ·
+  <a href="https://support.google.com/googleplay/android-developer/answer/9898843" target="_blank" rel="noopener">Content ratings</a> ·
+  <a href="https://support.google.com/googleplay/android-developer/answer/10144311" target="_blank" rel="noopener">User Data policy (privacy policy)</a> ·
+  <a href="https://support.google.com/googleplay/android-developer/answer/10787469" target="_blank" rel="noopener">Data safety</a> ·
+  <a href="https://support.google.com/googleplay/android-developer/answer/11926878" target="_blank" rel="noopener">Target API level</a> ·
+  <a href="https://support.google.com/googleplay/android-developer/answer/9842756" target="_blank" rel="noopener">Play App Signing</a> ·
+  <a href="https://developer.android.com/google/play/requirements/64-bit" target="_blank" rel="noopener">64-bit requirement</a> ·
+  <a href="https://docs.github.com/en/pages/quickstart" target="_blank" rel="noopener">GitHub Pages quickstart</a></p></div>
+</div>
+
+<div class="callout"><b class="k">Next:</b> Assignment 14–15 — Release Sprint. Your own game ready for the store: parts A, B and C done and explained.</div>
+<footer>Game Development Fundamentals · Narxoz University · School of Digital Technologies · Tölebay Baglan</footer>
+</div>
+
+<script>
+(function(){
+'use strict';
+var reduced = matchMedia('(prefers-reduced-motion: reduce)').matches;
+function $(id){ return document.getElementById(id); }
+function fmt(s){ s = Math.round(s); return Math.floor(s / 60) + ':' + ('0' + (s % 60)).slice(-2); }
+function wireSegs(root, onPick){
+  root.querySelectorAll('.segs').forEach(function(g){
+    g.querySelectorAll('.seg').forEach(function(b){
+      b.addEventListener('click', function(){
+        g.querySelectorAll('.seg').forEach(function(x){ x.classList.toggle('on', x === b); });
+        onPick(g.dataset.k, b.dataset.v);
+      });
+    });
+  });
+}
+
+/* ---------- A. ad timing simulator (hero) ---------- */
+var SESSION = 900, AD_I = 15, AD_R = 30, BREAK = 8, NEAR = 60, CAP = 180, TIMER = 120;
+/* levels of 1.5–3 min; deaths: [second inside the level, does the player take the +1 life offer] */
+var PLAN = [
+  { k: 'menu', d: 35 },
+  { k: 'lvl', n: 1, d: 110, deaths: [[70, 1]] },
+  { k: 'lvl', n: 2, d: 150, deaths: [[55, 1], [125, 0]] },
+  { k: 'lvl', n: 3, d: 95, deaths: [] },
+  { k: 'menu', d: 40 },
+  { k: 'lvl', n: 4, d: 170, deaths: [[100, 1]] },
+  { k: 'lvl', n: 5, d: 120, deaths: [[40, 0], [105, 1]] },
+  { k: 'lvl', n: 6, d: 180, deaths: [[90, 1]] },
+  { k: 'lvl', n: 7, d: 140, deaths: [] },
+  { k: 'lvl', n: 8, d: 160, deaths: [[60, 0]] }
+];
+var ast = { inter: 'every', rew: 'offer', ban: 'always' };
+
+function simulate(st){
+  var t = 0, segs = [], deaths = [], warns = [], lastAdEnd = -1e9, lastInterEnd = 0, nI = 0, nR = 0, annoy = 0;
+  function seg(k, s, e, lbl, bad){ if(s < SESSION && e > s) segs.push({ k: k, s: s, e: Math.min(e, SESSION), lbl: lbl, bad: !!bad }); }
+  function showAd(type, ctx, lbl){
+    if(t >= SESSION) return;
+    var bad = false, gap = t - lastAdEnd;
+    if(type === 'I'){
+      nI++; annoy += 7;
+      if(ctx === 'mid'){ annoy += 18; bad = true; warns.push(fmt(t) + ' · Interstitial covers gameplay in ' + lbl); }
+      else if(gap < NEAR){ annoy += 10; bad = true; warns.push(fmt(t) + ' · Interstitial only ' + Math.round(gap) + ' s after another ad'); }
+    } else {
+      nR++;
+      if(ctx === 'forced'){ annoy += 10; bad = true; warns.push(fmt(t) + ' · Rewarded ad forced on death in ' + lbl + ': the player did not choose it'); }
+      else annoy += 1;
+    }
+    var d = type === 'I' ? AD_I : AD_R;
+    seg(type, t, t + d, lbl, bad);
+    t += d; lastAdEnd = t; if(type === 'I') lastInterEnd = t;
+  }
+  function run(k, len, lbl){
+    var left = len;
+    while(left > 0.001 && t < SESSION){
+      if(st.inter === 'timer'){
+        var due = lastInterEnd + TIMER - t;
+        if(due < left){
+          if(due > 0){ seg(k, t, t + due, lbl); t += due; left -= due; }
+          showAd('I', k === 'lvl' ? 'mid' : 'ok', lbl);
+          continue;
+        }
+      }
+      seg(k, t, t + left, lbl); t += left; left = 0;
+    }
+  }
+  PLAN.forEach(function(p){
+    if(t >= SESSION) return;
+    if(p.k === 'menu'){ run('menu', p.d, 'Menu'); return; }
+    var lbl = 'L' + p.n, pos = 0;
+    p.deaths.forEach(function(dd){
+      if(t >= SESSION) return;
+      run('lvl', dd[0] - pos, lbl); pos = dd[0];
+      if(t >= SESSION) return;
+      deaths.push(t);
+      if(st.rew === 'offer' && dd[1]) showAd('R', 'ok', lbl);
+      else if(st.rew === 'forced') showAd('R', 'forced', lbl);
+    });
+    if(t >= SESSION) return;
+    run('lvl', p.d - pos, lbl);
+    if(t >= SESSION) return;
+    run('res', BREAK, 'Results');
+    if(t >= SESSION) return;
+    if(st.inter === 'every') showAd('I', 'ok', lbl);
+    else if(st.inter === 'cap' && t - lastAdEnd >= CAP) showAd('I', 'ok', lbl);
+  });
+  if(t < SESSION) run('menu', SESSION - t, 'Menu');
+  if(st.ban === 'always'){ annoy += 25; warns.unshift('Banner always on screen: it sits over the HUD and controls in every level'); }
+  else annoy += 3;
+  var play = 0, ads = 0;
+  segs.forEach(function(s){ if(s.k === 'lvl') play += s.e - s.s; if(s.k === 'I' || s.k === 'R') ads += s.e - s.s; });
+  return { segs: segs, deaths: deaths, warns: warns, nI: nI, nR: nR, play: play, ads: ads, annoy: Math.min(100, annoy) };
+}
+
+function renderAds(){
+  var r = simulate(ast), X = 8, W = 624, out = '';
+  var COL = { lvl: '#2E8B4A', menu: '#6B675F', res: '#4C483F', I: '#FF6100', R: '#F5C842' };
+  for(var row = 0; row < 3; row++){
+    var y0 = 4 + row * 66, rs = row * 300, re = rs + 300;
+    out += '<rect x="' + X + '" y="' + (y0 + 9) + '" width="' + W + '" height="28" rx="4" fill="#3A3731"/>';
+    r.segs.forEach(function(s){
+      var on = ast.ban === 'always' ? (s.k !== 'I' && s.k !== 'R') : (s.k === 'menu' || s.k === 'res');
+      var a = Math.max(s.s, rs), b = Math.min(s.e, re);
+      if(!on || b <= a) return;
+      out += '<rect x="' + (X + (a - rs) / 300 * W).toFixed(1) + '" y="' + y0 + '" width="' + ((b - a) / 300 * W).toFixed(1) + '" height="5" fill="#4F8EF7"/>';
+    });
+    r.segs.forEach(function(s){
+      var a = Math.max(s.s, rs), b = Math.min(s.e, re);
+      if(b <= a) return;
+      var x = X + (a - rs) / 300 * W, w = (b - a) / 300 * W;
+      out += '<rect x="' + x.toFixed(1) + '" y="' + (y0 + 9) + '" width="' + Math.max(w - 0.6, 0.8).toFixed(1) + '" height="28" fill="' + COL[s.k] + '"' + (s.bad ? ' stroke="#FF5A4E" stroke-width="2.5"' : '') + '/>';
+      var txt = s.k === 'lvl' ? s.lbl : s.k === 'menu' ? 'Menu' : s.k === 'I' ? 'AD' : s.k === 'R' ? '+1 life' : '';
+      if(txt && w > txt.length * 6.6 + 4) out += '<text x="' + (x + w / 2).toFixed(1) + '" y="' + (y0 + 28) + '" text-anchor="middle" font-size="12" font-weight="700" fill="' + (s.k === 'R' ? '#26241F' : '#FFFFFF') + '">' + txt + '</text>';
+      if(s.bad && s.s >= rs && s.s < re) out += '<circle cx="' + (x + w / 2).toFixed(1) + '" cy="' + (y0 + 3) + '" r="6.5" fill="#FF5A4E"/><text x="' + (x + w / 2).toFixed(1) + '" y="' + (y0 + 7) + '" text-anchor="middle" font-size="10" font-weight="700" fill="#FFFFFF">!</text>';
+    });
+    r.deaths.forEach(function(d){
+      if(d < rs || d >= re) return;
+      var x = X + (d - rs) / 300 * W;
+      out += '<circle cx="' + x.toFixed(1) + '" cy="' + (y0 + 23) + '" r="6" fill="#C8352B"/><text x="' + x.toFixed(1) + '" y="' + (y0 + 27) + '" text-anchor="middle" font-size="10" font-weight="700" fill="#FFFFFF">✕</text>';
+    });
+    for(var i = 0; i <= 5; i++){
+      var tx = X + i * W / 5;
+      out += '<line x1="' + tx + '" y1="' + (y0 + 37) + '" x2="' + tx + '" y2="' + (y0 + 42) + '" stroke="#9A948A"/>';
+      out += '<text x="' + tx + '" y="' + (y0 + 54) + '" font-size="11" fill="#9A948A" text-anchor="' + (i === 0 ? 'start' : i === 5 ? 'end' : 'middle') + '">' + (row * 5 + i) + ':00</text>';
+    }
+  }
+  var svg = $('adSvg');
+  svg.innerHTML = out;
+  svg.setAttribute('aria-label', '15-minute session: ' + r.nI + ' interstitials, ' + r.nR + ' rewarded views, ' + r.warns.length + ' rule breaks');
+  $('adI').textContent = r.nI; $('adR').textContent = r.nR; $('adT').textContent = fmt(r.ads); $('adP').textContent = fmt(r.play);
+  var lvl = r.annoy < 30 ? ['#8BE59D', 'calm'] : r.annoy < 60 ? ['#F5C842', 'irritated'] : ['#FF8A80', 'likely to quit'];
+  var m = $('adMeter'); m.style.width = Math.max(4, r.annoy) + '%'; m.style.background = lvl[0];
+  $('adAnnoyT').textContent = r.annoy + ' / 100 · ' + lvl[1];
+  $('adAnnoyT').style.color = lvl[0];
+  var html = r.warns.slice(0, 4).map(function(w){ return '<div class="b">✗ ' + w + '</div>'; }).join('');
+  if(r.warns.length > 4) html += '<div class="b">✗ +' + (r.warns.length - 4) + ' more</div>';
+  if(!r.warns.length) html = '<div class="g">✓ No ad covers gameplay, no ad follows another ad</div>';
+  if(ast.rew === 'off') html += '<div class="w">⚠ No rewarded ads: you drop the one format the player chooses</div>';
+  $('adWarn').innerHTML = html;
+}
+wireSegs($('adLab'), function(k, v){ ast[k] = v; renderAds(); });
+renderAds();
+
+/* ---------- B. object pooling demo ---------- */
+var pc = $('poolCv'), pctx = pc.getContext('2d');
+var HN = 480, BASE = 24, ALLOC = 1.2, LIMIT = 60, SPEED = 1 / 1.15, X0 = 0.07;
+var pst = { mode: 'inst', rate: 15 }, P;
+function poolReset(){ P = { b: [], inactive: 0, created: 0, reused: 0, destroyed: 0, garbage: 0, gc: 0, heap: BASE, hist: [], acc: 0, flash: 0, stall: 0, t: 0, fix: 0 }; }
+function aim(t){ return 0.36 * Math.sin(t * 1.9); }
+function pstep(dt, live){
+  P.t += dt;
+  if(P.t % 2.4 < 1.6) P.acc += pst.rate * dt;   /* bursts: 1.6 s firing, 0.8 s pause */
+  while(P.acc >= 1){
+    P.acc -= 1;
+    if(pst.mode === 'pool' && P.inactive > 0){ P.inactive--; P.reused++; }
+    else { P.created++; P.heap += ALLOC; }
+    P.b.push({ x: X0, s: aim(P.t) });
+  }
+  for(var i = P.b.length - 1; i >= 0; i--){
+    P.b[i].x += SPEED * dt;
+    if(P.b[i].x > 1.02){
+      P.b.splice(i, 1);
+      if(pst.mode === 'pool') P.inactive++; else { P.destroyed++; P.garbage++; }
+    }
+  }
+  var g = false;
+  if(pst.mode === 'inst' && P.heap >= LIMIT){
+    g = true; P.gc++; P.garbage = 0; P.heap = BASE + P.b.length * ALLOC; P.flash = 0.7;
+    if(live) P.stall = 0.13;
+  }
+  P.flash = Math.max(0, P.flash - dt);
+  P.hist.push({ m: P.heap, g: g });
+  if(P.hist.length > HN) P.hist.shift();
+}
+function tray(c, x, y, label, n, right, w){
+  var per = Math.max(8, Math.floor((Math.min(w * 0.42, 170) - 10) / 6)), shown = Math.min(n, per * 3);
+  var tw = per * 6 + 10, tx = right ? x - tw : x;
+  c.fillStyle = 'rgba(255,255,255,.06)'; c.fillRect(tx, y - 4, tw, 30);
+  c.fillStyle = '#9A948A'; c.textAlign = right ? 'right' : 'left';
+  c.fillText(label, x, y - 8); c.textAlign = 'left';
+  c.fillStyle = '#8A857B';
+  for(var i = 0; i < shown; i++){ c.beginPath(); c.arc(tx + 8 + (i % per) * 6, y + 3 + Math.floor(i / per) * 8, 2.3, 0, Math.PI * 2); c.fill(); }
+}
+function pdraw(){
+  var w = pc.clientWidth || 600, h = pc.clientHeight || 300, dpr = Math.min(window.devicePixelRatio || 1, 2);
+  var cw = Math.round(w * dpr), ch = Math.round(h * dpr);
+  if(pc.width !== cw || pc.height !== ch){ pc.width = cw; pc.height = ch; }
+  var c = pctx; c.setTransform(dpr, 0, 0, dpr, 0, 0);
+  var gh = Math.round(h * 0.56);
+  c.fillStyle = '#1B1A17'; c.fillRect(0, 0, w, h);
+  c.fillStyle = '#23211D'; c.fillRect(0, 0, w, gh);
+  c.strokeStyle = 'rgba(255,255,255,.05)'; c.lineWidth = 1;
+  for(var gx = 40; gx < w; gx += 40){ c.beginPath(); c.moveTo(gx + 0.5, 0); c.lineTo(gx + 0.5, gh); c.stroke(); }
+  c.font = '600 11px Barlow, Arial, sans-serif';
+  if(pst.mode === 'pool') tray(c, 8, gh - 30, 'POOL · ' + P.inactive + ' inactive, ready to reuse', P.inactive, false, w);
+  else tray(c, w - 8, gh - 30, 'GARBAGE · ' + P.garbage + ' dead bullets', P.garbage, true, w);
+  c.fillStyle = '#F5C842';
+  P.b.forEach(function(b){ c.beginPath(); c.arc(b.x * w, (0.5 + (b.x - X0) * b.s) * gh, 3.6, 0, Math.PI * 2); c.fill(); });
+  var tx = X0 * w, ty = gh * 0.5, ang = Math.atan2(aim(P.t) * gh, w);
+  c.save(); c.translate(tx, ty); c.rotate(ang); c.fillStyle = '#FF6100'; c.fillRect(0, -4, 26, 8); c.restore();
+  c.fillStyle = '#6B675F'; c.beginPath(); c.arc(tx, ty, 13, 0, Math.PI * 2); c.fill();
+  if(P.flash > 0 && pst.mode === 'inst'){
+    c.fillStyle = 'rgba(255,90,78,' + (P.flash * 0.22).toFixed(3) + ')'; c.fillRect(0, 0, w, gh);
+    c.fillStyle = '#FF8A80'; c.font = '700 22px "Barlow Condensed", Arial, sans-serif'; c.textAlign = 'center';
+    c.fillText('GC PAUSE · this frame runs long', w * 0.55, 30); c.textAlign = 'left';
+  }
+  /* memory graph */
+  var y0 = gh + 22, y1 = h - 8, gH = y1 - y0, lo = 16, hi = LIMIT + 6;
+  function yv(v){ return y1 - (v - lo) / (hi - lo) * gH; }
+  c.font = '600 11px Barlow, Arial, sans-serif'; c.fillStyle = '#9A948A';
+  c.fillText('Managed memory (KB) · last 8 s', 8, gh + 15);
+  c.textAlign = 'right'; c.fillText(Math.round(P.heap) + ' KB', w - 8, gh + 15); c.textAlign = 'left';
+  c.strokeStyle = 'rgba(255,138,128,.55)'; c.setLineDash([4, 4]); c.beginPath(); c.moveTo(0, yv(LIMIT)); c.lineTo(w, yv(LIMIT)); c.stroke(); c.setLineDash([]);
+  c.fillStyle = 'rgba(255,138,128,.8)'; c.fillText('GC runs at this line', 8, yv(LIMIT) + 13);
+  var n = P.hist.length, dx = w / HN, off = HN - n;
+  c.strokeStyle = '#FF5A4E'; c.lineWidth = 1.5;
+  for(var j = 0; j < n; j++){
+    if(!P.hist[j].g) continue;
+    var gxv = (off + j) * dx;
+    c.beginPath(); c.moveTo(gxv, y0); c.lineTo(gxv, y1); c.stroke();
+    c.fillStyle = '#FF8A80'; c.fillText('GC', gxv + 3, y0 + 10);
+  }
+  c.strokeStyle = pst.mode === 'pool' ? '#8BE59D' : '#F5C842'; c.lineWidth = 2; c.beginPath();
+  for(var k = 0; k < n; k++){ var px = (off + k) * dx, py = yv(P.hist[k].m); if(k) c.lineTo(px, py); else c.moveTo(px, py); }
+  c.stroke();
+}
+function pcount(){
+  $('pCreated').textContent = P.created; $('pReused').textContent = P.reused; $('pDestroyed').textContent = P.destroyed; $('pGc').textContent = P.gc;
+  $('poolRead').textContent = pst.mode === 'inst'
+    ? 'Instantiate / Destroy: ' + pst.rate + ' new bullets per second while firing. Dead bullets wait as garbage until memory reaches ' + LIMIT + ' KB, then the GC pauses the game.'
+    : 'Object pool: ' + P.created + ' bullets created once, then reused. Memory stays flat, no GC pauses. (Teaching numbers: real sizes depend on your bullet.)';
+}
+function prewarm(steps){ for(var i = 0; i < steps; i++) pstep(1 / 60, false); }
+function prestart(){ poolReset(); prewarm(reduced ? 480 : 240); pdraw(); pcount(); }
+wireSegs($('poolLab'), function(k, v){ if(k === 'mode') pst.mode = v; else pst.rate = +v; prestart(); });
+prestart();
+var prun = false, plast = 0, frame = 0;
+function ploop(now){
+  if(!prun) return;
+  var dt = Math.min(0.05, plast ? (now - plast) / 1000 : 0); plast = now;
+  if(P.stall > 0){ P.stall -= dt; requestAnimationFrame(ploop); return; }
+  P.fix += dt;
+  while(P.fix >= 1 / 60){ P.fix -= 1 / 60; pstep(1 / 60, true); }
+  pdraw();
+  if(++frame % 6 === 0) pcount();
+  requestAnimationFrame(ploop);
+}
+if(!reduced){
+  var startLoop = function(on){ if(on && !prun){ prun = true; plast = 0; requestAnimationFrame(ploop); } else if(!on) prun = false; };
+  if('IntersectionObserver' in window){
+    new IntersectionObserver(function(es){ startLoop(es[0].isIntersecting); }).observe(pc);
+  } else startLoop(true);
+}
+
+/* ---------- 6. store page mock-up ---------- */
+var SHOTS = [
+  ['#7CC0EA', '#5E9440', '#FF6100'], ['#F5C99A', '#B7791F', '#2E8B4A'], ['#26241F', '#4F8EF7', '#F5C842'], ['#CDEBF7', '#6B675F', '#C8352B']
+];
+$('mkShots').innerHTML = SHOTS.map(function(s, i){
+  return '<svg viewBox="0 0 160 90" aria-hidden="true"><rect width="160" height="90" fill="' + s[0] + '"/>' +
+    '<path d="M0 90 L0 ' + (60 - i * 4) + ' L50 ' + (40 + i * 3) + ' L95 ' + (58 - i * 2) + ' L160 ' + (36 + i * 5) + ' L160 90 Z" fill="' + s[1] + '"/>' +
+    '<circle cx="' + (40 + i * 22) + '" cy="' + (54 - i * 3) + '" r="7" fill="' + s[2] + '"/>' +
+    '<rect x="6" y="6" width="34" height="8" rx="2" fill="rgba(255,255,255,.75)"/><circle cx="146" cy="76" r="8" fill="rgba(255,255,255,.55)"/></svg>';
+}).join('');
+function setCnt(el, len, max){ el.textContent = len + ' / ' + max + (len > max ? ' · too long' : ''); el.classList.toggle('over', len > max); }
+function upStore(){
+  var nm = $('stName').value, sh = $('stShort').value;
+  $('mkName').textContent = nm || 'Your game';
+  $('mkShort').textContent = sh || 'One sentence that sells the game.';
+  setCnt($('stNameN'), Array.from(nm).length, 30);
+  setCnt($('stShortN'), Array.from(sh).length, 80);
+}
+$('stName').addEventListener('input', upStore); $('stShort').addEventListener('input', upStore);
+upStore();
+
+/* ---------- 7. Kazakh font check ---------- */
+var KZ = 'ӘәҒғҚқҢңӨөҰұҮүҺһІі';
+var KZL = ['Ғарыш қаһарманы', 'Деңгей аяқталды! Ұпай: 1250', 'Қосымша өмір алу үшін жарнама көріңіз', 'Әрі қарай →'];
+function renderKz(full){
+  var miss = {};
+  $('kzHud').innerHTML = KZL.map(function(line, i){
+    var h = '';
+    Array.from(line).forEach(function(ch){
+      if(!full && KZ.indexOf(ch) >= 0){ miss[ch.toLowerCase()] = 1; h += '<span class="tofu" aria-label="missing letter"></span>'; }
+      else h += ch;
+    });
+    return '<div' + (i === 0 ? ' class="big"' : '') + '>' + h + '</div>';
+  }).join('');
+  var nm = Object.keys(miss).length;
+  $('kzNote').innerHTML = full ? '<div class="g">✓ All nine Kazakh letters render. Ship it.</div>'
+    : '<div class="b">✗ ' + nm + ' Kazakh letters are missing from this font asset. Players see boxes.</div>';
+}
+wireSegs($('kzLab'), function(k, v){ renderKz(v === 'full'); });
+renderKz(false);
+
+/* ---------- 9. QA matrix ---------- */
+var QA = [
+  ['Launch', 'installs, opens to the menu, right icon and name', [1, 1, 0]],
+  ['Ads', 'test ads load; a life only after the full rewarded ad; banner never over controls', [1, 2, 0]],
+  ['Save / load', 'close from the recent-apps list, reopen: progress kept', [1, 1, 0]],
+  ['Localization', 'kk / ru / en switch; every Kazakh letter shows', [1, 0, 0]],
+  ['FPS', 'hardest level: note the lowest FPS (phones run at 30 FPS by default)', [2, 1, 0]],
+  ['Notch / safe area', 'HUD inside the safe area with the phone turned both ways', [1, 2, 0]]
+];
+var QL = ['○ not tested', '✓ pass', '✗ bug'], QC = ['', 'p', 'f'];
+function qaSum(){
+  var c = [0, 0, 0];
+  QA.forEach(function(r){ r[2].forEach(function(v){ c[v]++; }); });
+  $('qaSum').textContent = 'Pass ' + c[1] + ' · Bug ' + c[2] + ' · Not tested ' + c[0] + '. Tap a cell: not tested → pass → bug. Every ✗ needs a bug report.';
+}
+$('qaBody').innerHTML = QA.map(function(r, i){
+  return '<tr><td><b>' + r[0] + '</b><small>' + r[1] + '</small></td>' + r[2].map(function(v, j){
+    return '<td><button type="button" class="' + QC[v] + '" data-r="' + i + '" data-c="' + j + '" aria-label="' + r[0] + ' on Phone ' + (j + 1) + ': ' + QL[v].slice(2) + '">' + QL[v] + '</button></td>';
+  }).join('') + '</tr>';
+}).join('');
+$('qaBody').querySelectorAll('button').forEach(function(b){
+  b.addEventListener('click', function(){
+    var r = QA[+b.dataset.r], j = +b.dataset.c, v = (r[2][j] + 1) % 3;
+    r[2][j] = v; b.className = QC[v]; b.textContent = QL[v];
+    b.setAttribute('aria-label', r[0] + ' on Phone ' + (j + 1) + ': ' + QL[v].slice(2));
+    qaSum();
+  });
+});
+qaSum();
+
+var rt;
+window.addEventListener('resize', function(){ clearTimeout(rt); rt = setTimeout(function(){ if(!prun) pdraw(); }, 120); });
+})();
+</script>

@@ -1,0 +1,22 @@
+NAME (9/30)
+COINBOUND
+
+SHORT (79/80)
+Collect coins, dodge enemies and defeat the boss in a pixel platform adventure.
+
+FULL (660/4000)
+Explore three platform levels, collect coins and reach the exit. Read each enemy’s warning, avoid hazards and face the Warden boss.
+
+Patrollers chase the explorer, shooters attack from a distance and chargers rush after a warning. Use jumping, shooting and cover to survive.
+
+Play with touch controls, switch between English, Russian and Kazakh, and adjust music, sound effects, health and shot delay in Settings. Local saves remember your progress and preferences.
+
+Optional rewarded advertising can give one extra life per level attempt. Banners appear in menus; interstitial ads are reserved for natural level transitions.
+
+A student game by Daryn Talgatov.
+
+CONTACT
+daryntalgatov06@gmail.com
+
+PRIVACY
+https://coinbound-privacy-daryn-release.olivehost.chatgpt.site/

@@ -1,0 +1,184 @@
+<!doctype html>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Release Sprint</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@600;700&family=Barlow:ital,wght@0,400;0,600;1,400&display=swap">
+<style>
+/* assignment brief: illustrated target → raised bar → proof an agent cannot fake → decision log → hand-in, grading, self-check */
+:root{
+  --bg:#FFFDF8; --card:#F6F3EC; --edge:#E5DFD2; --ink:#2B2B2B; --muted:#6B675F;
+  --accent:#FF6100; --deep:#C9480C; --hl:#FFF3EA; --hl-edge:#FF8A4C; --ok:#2E8B4A; --bad:#C8352B;
+  --panel:#26241F; --panel-ink:#E8E3D9; --panel-mute:#9A948A;
+  --display:"Barlow Condensed","Arial Narrow",Arial,sans-serif; --body:"Barlow",Arial,sans-serif; --mono:Consolas,"Courier New",monospace;
+}
+@media (prefers-color-scheme: dark){ :root:not([data-theme="light"]){
+  --bg:#1B1A18; --card:#25231F; --edge:#3A372F; --ink:#EEE9DF; --muted:#A49D90; --accent:#FF7A2E; --deep:#FF9A5C;
+  --hl:#33251B; --hl-edge:#B85A22; --ok:#5DBB78; --bad:#F06A5E; --panel:#121110; color-scheme:dark } }
+:root[data-theme="dark"]{
+  --bg:#1B1A18; --card:#25231F; --edge:#3A372F; --ink:#EEE9DF; --muted:#A49D90; --accent:#FF7A2E; --deep:#FF9A5C;
+  --hl:#33251B; --hl-edge:#B85A22; --ok:#5DBB78; --bad:#F06A5E; --panel:#121110; color-scheme:dark }
+
+body{background:var(--bg);color:var(--ink);font-family:var(--body);font-size:16.5px;line-height:1.55;
+  padding-block:0 56px;padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px))}
+.wrap{max-width:960px;margin:0 auto}
+p{margin:.45em 0}
+.k{color:var(--deep);font-weight:600}
+code{font-family:var(--mono);font-size:.9em;background:var(--card);border:1px solid var(--edge);border-radius:4px;padding:0 5px}
+h2{font-family:var(--display);font-weight:700;font-size:30px;letter-spacing:.02em;margin:46px 0 8px;line-height:1.1;text-wrap:balance}
+h2 .n{color:var(--accent)}
+.who{font:700 13px var(--display);letter-spacing:.1em;text-transform:uppercase;border-radius:5px;padding:2px 8px;vertical-align:4px;margin-left:8px;background:var(--panel);color:var(--panel-ink)}
+.who.me{background:var(--accent);color:#fff}
+.lead{font-size:17.5px;max-width:68ch}
+.muted{color:var(--muted)}
+a{color:var(--deep)}
+a:focus-visible,button:focus-visible,input:focus-visible{outline:3px solid var(--accent);outline-offset:2px}
+
+header.hero{margin-top:22px}
+.eyebrow{font:600 14px var(--display);letter-spacing:.14em;text-transform:uppercase;color:var(--accent)}
+h1{font-family:var(--display);font-weight:700;font-size:clamp(46px,8.4vw,88px);line-height:.92;margin:.08em 0 .12em}
+h1 .dot{color:var(--accent)}
+.facts{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px;margin:16px 0 18px}
+@media (max-width:760px){ .facts{grid-template-columns:repeat(2,minmax(0,1fr))} }
+.facts div{border-top:3px solid var(--accent);padding-top:6px;font-size:14px;color:var(--muted)}
+.facts b{display:block;font-family:var(--display);font-size:24px;color:var(--ink);line-height:1.1}
+
+.trio{background:var(--panel);border-radius:16px;padding:16px;display:grid;grid-template-columns:1.25fr 1.3fr 1fr;gap:14px;align-items:end}
+@media (max-width:720px){ .trio{grid-template-columns:minmax(0,1fr)} }
+.trio figure{margin:0;min-width:0}
+.trio figcaption{color:var(--panel-mute);font-size:13px;margin-top:6px;text-align:center}
+.phone{background:#0B0B0B;border-radius:18px;padding:8px}
+.scr{position:relative;overflow:hidden;background:linear-gradient(#7CC0EA,#CDEBF7 70%,#7FB35A 70%,#5E9440)}
+.scr .el{position:absolute;display:flex;align-items:center;justify-content:center;font-family:var(--display);font-weight:700;color:#fff;text-shadow:0 1px 2px rgba(0,0,0,.45);white-space:nowrap;overflow:hidden}
+.el.hearts{color:#E8433A;justify-content:flex-start;text-shadow:none}
+.el.score{background:rgba(0,0,0,.35);border-radius:6px}
+.el.pause{background:rgba(43,43,43,.6);border:1.5px solid rgba(255,255,255,.75);border-radius:8px}
+.el.stick{border-radius:50%;background:rgba(255,255,255,.25);border:1.5px solid rgba(255,255,255,.75)}
+.el.stick::after{content:"";width:42%;height:42%;border-radius:50%;background:#FF6100}
+.el.jump{border-radius:50%;background:rgba(255,97,0,.75);border:1.5px solid rgba(255,255,255,.75)}
+.el.title{color:#2B2B2B;text-shadow:none}
+.notch{position:absolute;background:#0B0B0B}
+.safe{position:absolute;border:1.5px dashed rgba(245,200,66,.9);pointer-events:none}
+
+.callout{background:var(--hl);border:1.5px solid var(--hl-edge);border-radius:10px;padding:12px 16px;margin:14px 0}
+ul.req{list-style:none;padding:0;margin:12px 0;display:grid;gap:8px}
+ul.req li{background:var(--card);border:1px solid var(--edge);border-radius:10px;padding:10px 14px 10px 40px;position:relative}
+ul.req li::before{content:"▸";position:absolute;left:15px;top:9px;color:var(--accent);font:700 19px var(--display)}
+ul.req b{color:var(--deep)}
+.grid2{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px;margin:12px 0}
+@media (max-width:760px){ .grid2{grid-template-columns:minmax(0,1fr)} }
+.screens{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:8px;margin:12px 0}
+@media (max-width:640px){ .screens{grid-template-columns:repeat(2,minmax(0,1fr))} }
+.screens div{background:var(--card);border:1px solid var(--edge);border-radius:10px;padding:10px;font-size:13.5px;line-height:1.35}
+.screens b{display:block;font:700 19px var(--display);color:var(--deep)}
+.gddgrid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:6px 14px;margin:10px 0;font-size:15px}
+@media (max-width:560px){ .gddgrid{grid-template-columns:minmax(0,1fr)} }
+.gddgrid div{border-bottom:1px solid var(--edge);padding:5px 0}
+.gddgrid b{font:700 14px var(--display);letter-spacing:.06em;text-transform:uppercase;color:var(--deep);margin-right:6px}
+.tablebox{overflow-x:auto;border:1px solid var(--edge);border-radius:10px;margin:12px 0}
+table{border-collapse:collapse;width:100%;font-size:15px}
+th,td{border-bottom:1px solid var(--edge);padding:9px 12px;text-align:left;vertical-align:top}
+th{font:700 14px var(--display);letter-spacing:.06em;text-transform:uppercase;background:var(--card);white-space:nowrap}
+tr:last-child td{border-bottom:none}
+td.t{white-space:nowrap}
+.gsteps{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;margin:12px 0}
+@media (max-width:640px){ .gsteps{grid-template-columns:minmax(0,1fr)} }
+.gstep{background:var(--card);border:1px solid var(--edge);border-radius:12px;padding:12px 16px;font-size:15px}
+.gstep.first{background:var(--hl);border:1.5px solid var(--hl-edge)}
+.gstep .n{font:700 13px var(--display);letter-spacing:.12em;text-transform:uppercase;color:var(--accent)}
+.gstep .h{font:700 21px/1.15 var(--display);margin:2px 0 4px}
+.bars{display:grid;gap:10px;margin:14px 0}
+.barrow{display:grid;grid-template-columns:minmax(0,1.6fr) minmax(0,1fr) 56px;gap:12px;align-items:center;font-size:15px}
+.track{height:14px;background:var(--card);border:1px solid var(--edge);border-radius:7px;overflow:hidden}
+.track i{display:block;height:100%;background:linear-gradient(90deg,var(--deep),var(--accent));border-radius:7px}
+.barrow b{font:700 21px var(--display);color:var(--accent);text-align:right}
+@media (max-width:560px){ .barrow{grid-template-columns:minmax(0,1fr) 56px} .track{grid-column:1 / -1;order:3} }
+.no{list-style:none;padding:0;margin:10px 0;display:grid;gap:6px}
+.no li{padding-left:26px;position:relative}
+.no li::before{content:"✗";position:absolute;left:4px;color:var(--bad);font-weight:700}
+.check{display:grid;gap:6px;margin:10px 0}
+.check label{display:flex;gap:10px;align-items:flex-start;background:var(--card);border:1px solid var(--edge);border-radius:8px;padding:8px 12px;cursor:pointer;font-size:15px}
+.check input{accent-color:var(--accent);margin-top:4px;flex:none}
+.deadline{font:700 23px var(--display);color:var(--deep);margin-top:26px}
+footer{margin-top:40px;border-top:1px solid var(--edge);padding-top:14px;font-size:13.5px;color:var(--muted)}
+
+.heropanel{background:var(--panel);border-radius:16px;padding:14px;color:var(--panel-ink)}
+.heropanel svg{display:block;width:100%;height:auto}
+.heropanel .cap{color:var(--panel-mute);font-size:13px;margin-top:6px;text-align:center}
+.log{font-family:var(--mono);font-size:13.5px;background:var(--card);border:1px solid var(--edge);border-radius:8px;padding:10px 14px;margin:10px 0;overflow-x:auto;white-space:pre-wrap}
+.parts{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:8px;margin:12px 0}
+@media (max-width:760px){ .parts{grid-template-columns:repeat(2,minmax(0,1fr))} }
+.parts div{background:var(--card);border:1px solid var(--edge);border-radius:10px;padding:10px;font-size:13.5px;line-height:1.4;min-width:0}
+.parts b{display:block;font:700 19px var(--display);color:var(--deep)}
+.parts.p3{grid-template-columns:repeat(3,minmax(0,1fr))}
+@media (max-width:760px){ .parts.p3{grid-template-columns:minmax(0,1fr)} }
+.parts i{display:block;font-style:normal;color:var(--muted);margin-top:4px}
+</style>
+
+<div class="wrap">
+<header class="hero">
+  <div class="eyebrow">Game Development Fundamentals · Assignment 14–15 · RK2</div>
+  <h1>RELEASE SPRINT<span class="dot">.</span></h1>
+  <p class="lead">You take <b>your own game</b> from weeks 9–13 and make it ready for the store: a signed build, a store page in three languages, ads that follow the rules. Everything up to the Publish button. This is individual work.</p>
+  <div class="facts"><div><b>25 points</b>of RK2 (100)</div><div><b>Individual</b>your own game, your own repository</div><div><b>3 parts</b>A, B and C — all of them</div><div><b>Store-ready</b>signed build + store page</div></div>
+  <div class="heropanel"><svg viewBox="0 0 720 300" role="img" aria-label="Store page on a phone and the three release parts">
+<rect x="10" y="10" width="700" height="280" rx="14" fill="#3B3D40"/>
+<rect x="40" y="26" width="170" height="250" rx="22" fill="#0B0B0B"/><rect x="50" y="40" width="150" height="222" rx="10" fill="#F6F3EC"/>
+<rect x="60" y="52" width="40" height="40" rx="9" fill="#FF6100"/><text x="108" y="68" font-size="12" font-weight="700" fill="#2B2B2B">Your game</text><text x="108" y="84" font-size="10" fill="#6B675F">You · Action</text>
+<rect x="60" y="100" width="130" height="22" rx="11" fill="#2E8B4A"/><text x="125" y="115" font-size="11" fill="#fff" text-anchor="middle">Install</text>
+<g fill="#C9C2B2"><rect x="60" y="130" width="40" height="70" rx="4"/><rect x="105" y="130" width="40" height="70" rx="4"/><rect x="150" y="130" width="40" height="70" rx="4"/></g>
+<g fill="#9A948A"><rect x="60" y="210" width="130" height="6" rx="3"/><rect x="60" y="222" width="110" height="6" rx="3"/><rect x="60" y="234" width="120" height="6" rx="3"/></g>
+<g font-size="14">
+<g fill="#4F8EF7"><rect x="250" y="44" width="440" height="56" rx="10"/></g><text x="266" y="77" fill="#fff" font-weight="700">A · Ads + privacy policy</text><text x="676" y="77" fill="#DDE9FF" text-anchor="end">AdMob test IDs · reward · URL</text>
+<g fill="#2E8B4A"><rect x="250" y="122" width="440" height="56" rx="10"/></g><text x="266" y="155" fill="#fff" font-weight="700">B · Signed build + performance</text><text x="676" y="155" fill="#D7F2DE" text-anchor="end">AAB · pooling · 2 phones</text>
+<g fill="#FF6100"><rect x="250" y="200" width="440" height="56" rx="10"/></g><text x="266" y="233" fill="#fff" font-weight="700">C · Store page + kz/ru/en</text><text x="676" y="233" fill="#FFE2CC" text-anchor="end">icon · 1024×500 · screenshots</text>
+</g></svg><div class="cap">Your game, your store page. You do all three parts yourself.</div></div>
+</header>
+
+<h2><span class="n">1.</span> The three release parts</h2><p>You do all three. Each card is the standard.</p><div class="parts p3"><div><b>A · Ads + privacy</b>AdMob with Google's test IDs. A rewarded ad gives a real bonus only after the reward callback. Interstitials only between levels, at least 3 minutes apart. Banner only in menus. A privacy policy page with a public URL.<i>Proof: screen recording of all three ad types; the privacy policy link</i></div><div><b>B · Build + performance</b>A signed Android App Bundle (IL2CPP, ARM64, version code). The keystore is safe and not in a public repo. ObjectPool for bullets, particles or enemies. 30+ FPS, tested on at least 2 phones (yours and a friend's).<i>Proof: the AAB; Profiler GC Alloc before/after pooling; a short clip on each phone</i></div><div><b>C · Store page + kz/ru/en</b>Name up to 30 characters, short description up to 80, full description, icon 512 × 512, feature graphic 1024 × 500, 4+ screenshots of your game. The whole UI in Kazakh, Russian and English with a font that has ә ғ қ ң ө ұ ү һ і.<i>Proof: the store page draft (PDF); the game in all three languages</i></div></div>
+<h2><span class="n">2.</span> What you build</h2>
+<ul class="req"><li><b>Your own game</b> from weeks 9–13, in your own repository.</li><li><b>All three parts</b> to store standard (cards above).</li><li><b>The build works end to end on a phone:</b> menu → levels → ads → save → languages.</li><li><b>No publishing.</b> You prepare everything up to the Publish button.</li></ul>
+
+<h2><span class="n">3.</span> Proof an agent cannot fake</h2>
+<ul class="req"><li><b>Your commits</b> through the two weeks show the work growing.</li><li><b>Your proof</b> from each card (recordings, screenshots, PDF).</li><li><b>Script map</b> in your video: how ads, saves, languages and pooling connect in your game.</li></ul>
+
+<h2><span class="n">4.</span> AI and your decision log</h2>
+<div class="callout"><b class="k">AI chats and agents</b> (Claude Code, Codex, Cursor…) <b class="k">are allowed.</b> You lead, the agent helps. Keep <code>DECISIONS.md</code> in the repository: 3–5 lines per week — what you asked the agent, what it got wrong, what you changed and why. At the end-of-term defense you explain any part of your code. Cannot explain → 0 for this work.</div>
+<p class="muted">Example of <code>DECISIONS.md</code> lines:</p>
+<div class="log">2026-12-07  Agent pasted a real ad unit ID. Replaced with Google's test ID before any test.
+2026-12-08  Reward was given when the ad closed. Moved it into the user-earned-reward callback.
+2026-12-09  Pool never released bullets. Release on hit and after 3 s; GC Alloc spikes gone.</div>
+
+<h2><span class="n">5.</span> Upload to Canvas</h2>
+<ul class="req"><li>Your <b>repository link</b> in the submission comment; your commits and <code>DECISIONS.md</code>.</li><li>Your <b>build</b> (AAB, plus an APK for testing).</li><li>The <b>proof of A, B and C</b> (see the cards).</li><li><b>Video, 2–3 min MP4</b> with your voice, in English: your game on a phone, then the script map. A file, not a link.</li></ul>
+<div class="tablebox"><table><tr><th>Group</th><th>Deadline</th></tr><tr><td>OR1-1</td><td class="t">Wed 9 Dec, 08:00</td></tr><tr><td>OR1-2</td><td class="t">Thu 10 Dec, 11:00</td></tr><tr><td>OR1-3</td><td class="t">Thu 10 Dec, 12:30</td></tr></table></div>
+<div class="latework" style="border:1.5px solid var(--hl-edge,#FF8A4C);background:var(--hl,#FFF3EA);border-radius:10px;padding:12px 16px;margin:12px 0"><p style="margin:0 0 6px"><b>Late work.</b> Canvas stays open after the deadline until the final deadline, Fri 11 Dec, 23:59, but late work loses points. Your grade is multiplied by:</p><ul style="margin:0 0 6px;padding-left:20px"><li>up to 30 min late: <b>× 0.75</b></li><li>up to 24 hours late (until the deadline time the next day): <b>× 0.5</b></li><li>later, until Fri 11 Dec, 23:59: <b>× 0.25</b></li><li>after Fri 11 Dec, 23:59: <b>not accepted (0)</b></li></ul><p style="margin:0">Example: a work worth 20 of 25 points, uploaded 2 hours late → 20 × 0.5 = 10 points. Canvas records the exact upload time.</p></div>
+<p class="muted">The deadline is the start of your practice lesson. There is no weekly defense: at the end of the term (weeks 14–15) you defend all your RK2 work live, and I may ask about any part of your code. The grade is set at the defense.</p>
+
+<h2><span class="n">6.</span> Grading</h2>
+<div class="gsteps">
+  <div class="gstep first"><div class="n">Step 1</div><div class="h">I open it as a player</div>Your build on a phone: does it feel ready for the store?</div>
+  <div class="gstep"><div class="n">Step 2</div><div class="h">Then the criteria</div>Point by point, from your repository, your proof and your video.</div>
+</div>
+<div class="bars"><div class="barrow"><span><b>Your build on a phone:</b> works end to end and feels store-ready</span><span class="track"><i style="width:100%"></i></span><b>30%</b></div><div class="barrow"><span>Parts A, B and C at store standard</span><span class="track"><i style="width:83%"></i></span><b>25%</b></div><div class="barrow"><span>Proof: recordings, screenshots, profiler, store page PDF</span><span class="track"><i style="width:50%"></i></span><b>15%</b></div><div class="barrow"><span>AI control: <code>DECISIONS.md</code> and commits through the week</span><span class="track"><i style="width:50%"></i></span><b>15%</b></div><div class="barrow"><span>Script map in your video: what talks to what, and why</span><span class="track"><i style="width:50%"></i></span><b>15%</b></div></div>
+<p class="muted">The video is required with every upload. Without the video the work is incomplete. At the defense: cannot explain your code → 0 for this work.</p>
+
+<h2><span class="n">7.</span> Not accepted</h2>
+<ul class="no"><li>A build that does not start on a phone.</li><li>Real ad unit IDs used for testing.</li><li>A keystore committed to a public repository.</li><li>No commits through the two weeks (one dump commit at the end).</li></ul>
+
+<h2><span class="n">8.</span> Check before you upload</h2>
+<div class="check"><label><input type="checkbox" id="c1"> I use my own game from weeks 9–13</label><label><input type="checkbox" id="c2"> I did all three parts: A, B and C</label><label><input type="checkbox" id="c3"> My work is in my commits through the two weeks</label><label><input type="checkbox" id="c4"> The signed build works on a phone end to end</label><label><input type="checkbox" id="c5"> My proof is ready (recordings, screenshots or PDF)</label><label><input type="checkbox" id="c6"> DECISIONS.md has my lines; the 2–3 min video is ready</label></div>
+
+<p class="deadline">⏰ Deadline: Canvas, before your practice lesson in week 15.</p>
+<footer>Game Development Fundamentals · Narxoz University · School of Digital Technologies · Tölebay Baglan</footer>
+</div>
+
+<script>
+(function(){
+'use strict';
+document.querySelectorAll('.check input').forEach(function(i){
+  try { if(localStorage.getItem('a1415_' + i.id) === '1') i.checked = true; } catch(e){}
+  i.addEventListener('change', function(){ try { localStorage.setItem('a1415_' + i.id, i.checked ? '1' : '0'); } catch(e){} });
+});
+})();
+</script>

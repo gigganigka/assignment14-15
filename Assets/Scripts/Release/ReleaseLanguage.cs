@@ -68,7 +68,7 @@ public sealed class ReleaseLanguage : MonoBehaviour
             {
                 Match m = expressions[i].Match(source); if (!m.Success) continue;
                 object[] args = new object[m.Groups.Count - 1];
-                for (int j = 1; j < m.Groups.Count; j++) args[j - 1] = m.Groups[j].Value;
+                for (int j = 1; j < m.Groups.Count; j++) args[j - 1] = Translate(m.Groups[j].Value);
                 result = string.Format(Language == "kk" ? patterns[i].kk : patterns[i].ru, args); break;
             }
         }

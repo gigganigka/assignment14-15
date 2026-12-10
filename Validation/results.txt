@@ -1,0 +1,32 @@
+/workspace/scratch/5b57ae3e2806/assignment14-15-work/Validation/Stubs.cs(20,182): warning CS0067: The event 'SceneManager.sceneLoaded' is never used [/workspace/scratch/5b57ae3e2806/assignment14-15-work/Validation/Validation.csproj]
+PASS First break eligible
+PASS Begin
+PASS No concurrent ads
+PASS Early close gives no reward
+PASS Cooldown includes rewarded/fullscreen
+PASS Cooldown boundary 180s
+PASS Earned reward granted
+PASS No double reward
+PASS Late callback ignored
+PASS Next ad resets earned state
+PASS Hit stop freezes
+PASS Hit stop ends in realtime
+PASS Hit stop cannot undo pause
+PASS Suspension pauses
+PASS Suspension released
+PASS Level transition
+PASS Remaining HP preserved
+PASS Next level resets revive eligibility
+PASS Score/time bonus once
+PASS Dead cannot complete
+PASS Explicit restart prepares full HP
+PASS Final completion
+PASS Russian menu
+PASS Whitespace-normalized settings
+PASS Nested audio status
+PASS Dynamic HUD chooses specific pattern
+PASS Level name/status translated
+PASS Kazakh menu
+PASS Enemy debug label translated
+PASS English round trip
+RESULT: 30 checks passed. Pure C# and string logic only; Unity APIs are stubs.

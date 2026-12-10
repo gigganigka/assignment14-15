@@ -46,7 +46,7 @@ public static class MobileProjectSetup
         UnityEditor.VersionControlSettings.mode = "Visible Meta Files";
         PlayerSettings.companyName = "DarynTalgatov";
         PlayerSettings.productName = MobileGameUI.GameTitle;
-        PlayerSettings.bundleVersion = "0.2.0";
+        PlayerSettings.bundleVersion = "1.0.0";
         PlayerSettings.defaultInterfaceOrientation = UIOrientation.AutoRotation;
         PlayerSettings.allowedAutorotateToPortrait = false;
         PlayerSettings.allowedAutorotateToPortraitUpsideDown = false;
@@ -99,32 +99,7 @@ public static class MobileProjectSetup
     [MenuItem("Tools/Mobile Game/2. Build Android APK")]
     public static void BuildAndroid()
     {
-        if (!BuildPipeline.IsBuildTargetSupported(BuildTargetGroup.Android, BuildTarget.Android))
-            throw new InvalidOperationException("Install Android Build Support, SDK/NDK Tools and OpenJDK for this Unity version in Unity Hub.");
-        Configure();
-        PlayerSettings.SetApplicationIdentifier(NamedBuildTarget.Android, "com.student.coinbound");
-        PlayerSettings.SetScriptingBackend(NamedBuildTarget.Android, ScriptingImplementation.IL2CPP);
-        PlayerSettings.Android.targetArchitectures = AndroidArchitecture.ARMv7 | AndroidArchitecture.ARM64;
-        PlayerSettings.Android.minSdkVersion = AndroidSdkVersions.AndroidApiLevel23;
-        PlayerSettings.Android.targetSdkVersion = AndroidSdkVersions.AndroidApiLevelAuto;
-        PlayerSettings.Android.bundleVersionCode = 1;
-        PlayerSettings.Android.renderOutsideSafeArea = true;
-        PlayerSettings.Android.optimizedFramePacing = true;
-        PlayerSettings.SetUseDefaultGraphicsAPIs(BuildTarget.Android, false);
-        PlayerSettings.SetGraphicsAPIs(BuildTarget.Android, new[] { GraphicsDeviceType.OpenGLES3 });
-        EditorUserBuildSettings.buildAppBundle = false;
-        if (!EditorUserBuildSettings.SwitchActiveBuildTarget(BuildTargetGroup.Android, BuildTarget.Android))
-            throw new InvalidOperationException("Could not switch to Android. Switch in Build Profiles, wait for import, then run Build Android APK again.");
-        Directory.CreateDirectory("Builds/Android");
-        BuildReport report = BuildPipeline.BuildPlayer(new BuildPlayerOptions {
-            scenes = ScenePaths,
-            locationPathName = "Builds/Android/Coinbound.apk",
-            target = BuildTarget.Android,
-            options = BuildOptions.None
-        });
-        if (report.summary.result != BuildResult.Succeeded)
-            throw new InvalidOperationException("Android build failed. See the first error in the Unity Console.");
-        Debug.Log("APK created: " + Path.GetFullPath("Builds/Android/Coinbound.apk"));
+        ReleaseSprintTools.Apk();
     }
     [MenuItem("Tools/Mobile Game/6. Build Windows EXE")]
     public static void BuildWindows()
@@ -139,7 +114,7 @@ public static class MobileProjectSetup
     {
         RequireTarget(BuildTargetGroup.iOS, BuildTarget.iOS, "iOS Build Support");
         Configure();
-        PlayerSettings.SetApplicationIdentifier(NamedBuildTarget.iOS, "com.student.coinbound");
+        PlayerSettings.SetApplicationIdentifier(NamedBuildTarget.iOS, "com.daryntalgatov.coinbound");
         PlayerSettings.SetScriptingBackend(NamedBuildTarget.iOS, ScriptingImplementation.IL2CPP);
         PlayerSettings.iOS.targetOSVersionString = "15.0";
         PlayerSettings.iOS.targetDevice = iOSTargetDevice.iPhoneAndiPad;

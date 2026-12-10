@@ -1,0 +1,17 @@
+{
+  "en": {
+    "name": "COINBOUND",
+    "short": "Collect coins, dodge enemies and defeat the boss in a pixel platform adventure.",
+    "full": "Explore three platform levels, collect coins and reach the exit. Read each enemy’s warning, avoid hazards and face the Warden boss.\n\nPatrollers chase the explorer, shooters attack from a distance and chargers rush after a warning. Use jumping, shooting and cover to survive.\n\nPlay with touch controls, switch between English, Russian and Kazakh, and adjust music, sound effects, health and shot delay in Settings. Local saves remember your progress and preferences.\n\nOptional rewarded advertising can give one extra life per level attempt. Banners appear in menus; interstitial ads are reserved for natural level transitions.\n\nA student game by Daryn Talgatov."
+  },
+  "ru": {
+    "name": "COINBOUND",
+    "short": "Собирай монеты, обходи врагов и победи босса в пиксельном платформере.",
+    "full": "Пройди три платформенных уровня, собери монеты и доберись до выхода. Следи за предупреждениями врагов, избегай опасностей и сразись с боссом Стражем.\n\nПатрульные преследуют героя, стрелки атакуют издалека, а таран делает рывок после подготовки. Прыгай, стреляй и используй укрытия.\n\nСенсорное управление, русский, казахский и английский языки. В настройках можно менять музыку, звуки, здоровье и задержку выстрела. Локальное сохранение запоминает прогресс и предпочтения.\n\nДобровольный просмотр рекламы может дать одну дополнительную жизнь на попытку уровня. Баннеры появляются в меню, полноэкранные объявления — на переходах между уровнями.\n\nУчебная игра Дарына Талгатова."
+  },
+  "kk": {
+    "name": "COINBOUND",
+    "short": "Тиын жина, жаулардан қашып, пиксельді платформердегі боссты жең.",
+    "full": "Үш платформалық деңгейден өт, тиындарды жинап, шығатын жерге жет. Жаудың ескертуіне назар аударып, кедергілерден сақтан және Күзетші босспен шайқас.\n\nКүзетшілер кейіпкерді қуады, атқыштар алыстан атады, ал шабуылшы дайындықтан кейін ұмтылады. Секір, ат және тасаны пайдалан.\n\nСенсорлық басқару, қазақша, орысша және ағылшынша интерфейс бар. Баптаулардан музыка, дыбыс, денсаулық пен ату кідірісін өзгертуге болады. Ойын нәтижесі мен баптаулар құрылғыда сақталады.\n\nЖарнаманы өз еркіңмен қарау деңгейдегі бір талпынысқа бір қосымша өмір бере алады. Баннерлер мәзірде, толық экранды жарнама деңгейлер арасындағы үзілісте көрсетіледі.\n\nДарын Талғатовтың оқу ойыны."
+  }
+}

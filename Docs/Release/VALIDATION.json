@@ -1,0 +1,15 @@
+{
+  "date": "2026-12-10",
+  "csharp_files_syntax_checked": 101,
+  "syntax_errors": [],
+  "pure_csharp_checks_passed": 30,
+  "unity_api_in_logic_tests": "stubbed",
+  "unity_compilation": "NOT RUN - Unity Editor unavailable",
+  "remote_input": "PENDING author test",
+  "native_ads": "PENDING mobile build and AdMob/UMP configuration",
+  "signed_aab_apk": "NOT BUILT - Unity/Android toolchain unavailable",
+  "phone_fps_profiler_video": "PENDING actual device evidence",
+  "privacy_publication": "succeeded",
+  "privacy_url": "https://coinbound-privacy-daryn-release.olivehost.chatgpt.site/",
+  "store_pdf_pages": 5
+}

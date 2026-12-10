@@ -20,7 +20,7 @@ public class PlayerController : MonoBehaviour
     bool isGrounded, wasGrounded;
     public Vector3 SafePosition { get; private set; }
     float airTime, lowestAirVelocity;
-    bool CanAct => isActiveAndEnabled && Time.timeScale > 0f &&
+    bool CanAct => isActiveAndEnabled && Time.timeScale > 0f && (ReleaseAds.Instance == null || !ReleaseAds.Instance.Fullscreen) &&
                    (health == null || health.CurrentHp > 0);
     float Move
     {

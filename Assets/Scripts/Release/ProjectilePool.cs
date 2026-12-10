@@ -7,6 +7,8 @@ public sealed class ProjectilePool : MonoBehaviour
     ObjectPool<Projectile> pool;
     Projectile prefab;
     public static bool EnabledForComparison { get; set; } = true;
+    [RuntimeInitializeOnLoadMethod(RuntimeInitializeLoadType.SubsystemRegistration)]
+    static void ResetComparison() { EnabledForComparison = true; }
     public int Active => pool == null ? 0 : pool.CountActive;
     public int Total => pool == null ? 0 : pool.CountAll;
     public void Initialize(Projectile source, int warm = 24)

@@ -31,6 +31,7 @@ public class PlayerShooter : MonoBehaviour
     public void OnFire(InputValue value) { }
     public void TryFire()
     {
+        if (ReleaseAds.Instance != null && ReleaseAds.Instance.Fullscreen) return;
         if (!isActiveAndEnabled || Time.timeScale <= 0f || Time.time < nextFireTime ||
             (health != null && health.CurrentHp <= 0) || bulletPrefab == null || firePoint == null) return;
         nextFireTime = Time.time + GameSettings.fireCooldown;
